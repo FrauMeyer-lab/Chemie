@@ -84,7 +84,7 @@ function drawClick(i){
  drawAtoms.set(i,drawTool);drawRender();drawMessage(drawTool+' hinzugefügt. Wähle „Bindung“ und verbinde benachbarte Bausteine.')
 }
 function drawClear(){drawAtoms.clear();drawBonds.clear();drawPending=null;drawRender()}
-function drawSelect(id){drawTask=drawTasks.find(t=>t.id===id);drawClear();document.querySelector('#draw-task-name').textContent=drawTask.name;document.querySelector('#draw-task-xp').textContent=[0,8,12,15][drawTask.stage]+' Übungs-XP';const shown=(saved.revealedDraw||{})[id];document.querySelector('#draw-solution').hidden=!shown;document.querySelector('#draw-solution-formula').textContent=drawTask.formula;drawMessage('Aufgabe gewählt. Baue die Strukturformel auf dem Raster.')}
+function drawSelect(id){drawTask=drawTasks.find(t=>t.id===id);drawTool='C';document.querySelectorAll('[data-draw-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.drawTool==='C')));drawClear();document.querySelector('#draw-task-name').textContent=drawTask.name;document.querySelector('#draw-task-xp').textContent=[0,8,12,15][drawTask.stage]+' Übungs-XP';const shown=(saved.revealedDraw||{})[id];document.querySelector('#draw-solution').hidden=!shown;document.querySelector('#draw-solution-formula').textContent=drawTask.formula;drawMessage('Aufgabe gewählt. Baue die Strukturformel auf dem Raster.')}
 function drawExpected(task){
  const nodes=Array(task.carbons).fill('C'),edges=[];
  for(let i=1;i<Math.min(task.carbons,task.carbons-(task.cc||[]).length);i++)edges.push([i-1,i]);
