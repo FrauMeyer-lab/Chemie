@@ -53,14 +53,35 @@
     @media(max-width:700px){.hero{grid-template-columns:1fr;gap:30px}.hero-art{width:min(65%,230px);height:280px;margin:0 auto;transform:none}.map-intro{display:block}.map-intro p{margin-top:12px}}
     @media(max-width:520px){.map-grid{grid-template-columns:1fr}.map-illustration{min-height:110px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.hero-link,.map-illustration{transition:none}}
+  
+  [hidden]{display:none!important}.access-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:1rem;margin:0 0 1.5rem}.access-panel{padding:1.25rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:1.05rem}.access-panel h2{margin:.05rem 0 .4rem}.access-panel p{margin:.35rem 0 .9rem}.access-panel label{display:block;font-weight:700;margin-bottom:.3rem}.access-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:.65rem}.access-panel input{font:inherit;padding:.62rem .7rem;border:1px solid var(--tag);border-radius:.5rem;color:var(--ink);background:var(--card);max-width:100%}.access-submit,.guest-button{font:inherit;font-weight:700;padding:.62rem .88rem;border:1px solid var(--tag);border-radius:.6rem;cursor:pointer;text-decoration:none}.access-submit{background:var(--navy);color:#fff}.guest-button{display:inline-block;color:var(--ink);background:var(--card)}.shop-entry{background:var(--note);border-color:var(--note-line)}.shop-entry a{color:var(--note-strong);font-weight:750}.guest-return{padding:.75rem 0}@media(max-width:680px){.access-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header>
-    <div class="shell topbar"><a class="brand" href="./" aria-label="Chemie lernen – Startseite"><span class="brand-mark" aria-hidden="true">⚗</span>Chemie lernen</a><nav aria-label="Hauptnavigation"><a href="#lernlandkarte">Lernlandkarte</a><a href="#klasse-8">Klasse 8</a><a href="#klasse-10">Klasse 10</a><a href="#klasse-11">Klasse 11</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dunkelmodus einschalten" aria-pressed="false">☾ Dunkelmodus</button></nav></div>
-    <div class="shell hero"><div class="hero-content"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Interaktiv · Klassen 8, 10 und 11</span><h1>Chemie verstehen.<br><span>Schritt für Schritt.</span></h1><p>Entdecke Chemie mit anschaulichen Erklärungen, interaktiven Aufgaben und unmittelbarem Feedback.</p><a class="hero-link" href="#lernlandkarte">Lernlandkarte entdecken <span aria-hidden="true">↗</span></a></div><figure class="hero-art"><img src="assets/chemie-reaktion.jpg" width="408" height="728" alt="Leuchtende chemische Reaktion in einem Labor" fetchpriority="high"></figure></div>
+    <div class="shell topbar"><a class="brand" href="./" aria-label="Chemie lernen – Startseite"><span class="brand-mark" aria-hidden="true">⚗</span>Chemie lernen</a><nav aria-label="Hauptnavigation"><a href="?ohne-xp=1#lernlandkarte">Lernlandkarte</a><a href="?ohne-xp=1#klasse-8">Klasse 8</a><a href="?ohne-xp=1#klasse-10">Klasse 10</a><a href="?ohne-xp=1#klasse-11">Klasse 11</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dunkelmodus einschalten" aria-pressed="false">☾ Dunkelmodus</button></nav></div>
+    <div class="shell hero"><div class="hero-content"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Interaktiv · Klassen 8, 10 und 11</span><h1>Chemie verstehen.<br><span>Schritt für Schritt.</span></h1><p>Entdecke Chemie mit anschaulichen Erklärungen, interaktiven Aufgaben und unmittelbarem Feedback.</p><a class="hero-link" href="#xp-start">Lernlandkarte entdecken <span aria-hidden="true">↗</span></a></div><figure class="hero-art"><img src="assets/chemie-reaktion.jpg" width="408" height="728" alt="Leuchtende chemische Reaktion in einem Labor" fetchpriority="high"></figure></div>
   </header>
   <main class="shell">
+    <div class="access-grid" id="xp-start">
+      <section class="access-panel" aria-labelledby="access-title">
+        <h2 id="access-title">Mit XP lernen</h2>
+        <p>Dein persönlicher Code und dein XP-Konto gelten für Chemie und Physik.</p>
+        <form action="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/start" method="post">
+          <input type="hidden" name="subject" value="chemie">
+          <label for="xp-code">Persönlicher Code</label>
+          <div class="access-actions"><input id="xp-code" name="code" type="password" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="access-submit" type="submit">Anmelden</button></div>
+        </form>
+        <div class="access-actions"><a class="guest-button" href="?ohne-xp=1#gastbereich">Weiter ohne XP sammeln</a><a href="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/chemie">Bereits angemeldet?</a></div>
+      </section>
+      <article class="access-panel shop-entry" aria-labelledby="shop-title">
+        <h2 id="shop-title">XP-Shop</h2>
+        <p>Hol dir eine Prämie oder spende XP für den Kuchentopf und die Süßigkeiten deiner Klasse.</p>
+        <a href="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/shop?fach=chemie">Marktstand öffnen <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <div id="gastbereich" hidden>
+      <p class="guest-return"><a href="./#xp-start">Zum XP-Login</a></p>
     <section class="learning-map" id="lernlandkarte" aria-labelledby="map-title">
       <div class="map-intro"><div><span class="kicker">Dein Überblick</span><h2 id="map-title">Lernlandkarte Chemie</h2></div><p>Alle Themen hängen über Teilchenbau, Bindungen und Elektronen zusammen. Wähle direkt den Wissenstext oder die Aufgaben eines Lernhefts.</p></div>
       <div class="map-hub"><span aria-hidden="true">✦</span>Teilchen · Bindungen · Elektronen</div>
@@ -96,9 +117,15 @@
       </div>
     </section>
     <aside class="note"><span class="note-icon" aria-hidden="true">✦</span><p><strong>So lernst du:</strong> Lies die Erklärungen, bearbeite die Aufgaben direkt im Lernheft und prüfe deine Antworten. Du kannst jederzeit zu einem Abschnitt zurückkehren.</p></aside>
+    </div>
   </main>
   <footer><div class="shell">Chemie lernen · Interaktive Lernhefte für die Klassen 8, 10 und 11</div></footer>
   <script>
+    if(new URLSearchParams(location.search).get('ohne-xp')==='1'){
+      document.querySelector('#xp-start').hidden=true;
+      document.querySelector('#gastbereich').hidden=false;
+      document.querySelector('.hero-link').href='#lernlandkarte';
+    }
     const themeButton=document.getElementById('theme-toggle');
     function showTheme(){const dark=document.documentElement.dataset.theme==='dark';themeButton.textContent=dark?'☀ Hellmodus':'☾ Dunkelmodus';themeButton.setAttribute('aria-label',dark?'Hellmodus einschalten':'Dunkelmodus einschalten');themeButton.setAttribute('aria-pressed',String(dark))}
     themeButton.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('chemie-theme',next)}catch(e){}showTheme()});showTheme();
