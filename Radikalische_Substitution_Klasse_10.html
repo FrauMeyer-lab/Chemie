@@ -1393,7 +1393,7 @@
       <h1>Radikalische<br>Substitution</h1>
       <p class="hero-sub">Entdecke, wie Licht eine Kettenreaktion auslöst: Ein Wasserstoffatom im Alkan wird durch ein Halogenatom ersetzt.</p>
       <div class="progress-card">
-        <div class="progress-top"><span id="progresslabel">0 / 6 Selbstchecks gelöst</span><span class="xp-pill" id="xpLabel">0 / 600 XP</span></div>
+        <div class="progress-top"><span id="progresslabel">0 / 6 Selbstchecks gelöst</span><span class="xp-pill" id="xpLabel">0 / 240 XP</span></div>
         <div class="progress-track" role="progressbar" aria-label="Gelöste Selbstchecks" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-fill" id="bar"></div></div>
       </div>
     </div>
@@ -1492,7 +1492,7 @@
 
   <section id="aufgaben" class="card-section">
     <div class="num-pill">05 · Übungen</div><h2>Überprüfe dein Wissen</h2>
-    <p>Fünf Selbstchecks werden direkt ausgewertet. Für freie Antworten gibt es Musterlösungen zur Selbstkontrolle. Jeder vollständig gelöste Selbstcheck bringt 100 XP.</p>
+    <p>Sechs Selbstchecks werden direkt ausgewertet. Für freie Antworten gibt es Musterlösungen zur Selbstkontrolle. Jeder vollständig gelöste Selbstcheck bringt 40 XP.</p>
     <div class="task" id="task1"><h3>1 · Grundbegriffe <span class="level">AFB I</span></h3><p>Ordne die passenden Begriffe zu.</p>
       <div class="matchrow"><label for="term1">Teilchen mit ungepaartem Elektron</label><select id="term1" data-answer="Radikal"><option value="">Bitte wählen …</option><option>Radikal</option><option>Ion</option><option>Molekül</option></select></div>
       <div class="matchrow"><label for="term2">Spaltung, bei der jeder Partner ein Bindungselektron erhält</label><select id="term2" data-answer="Homolyse"><option value="">Bitte wählen …</option><option>Heterolyse</option><option>Homolyse</option><option>Polymerisation</option></select></div>
@@ -1573,6 +1573,7 @@
     navLinks.forEach(link => {const section = $(link.hash); if (section) observer.observe(section);});
   }
 
+  const pointsPerCheck = 40;
   const solved = new Set();
   let celebrated = false;
   function progress(id, correct) {
@@ -1581,7 +1582,7 @@
     $('#bar').style.width = count / 6 * 100 + '%';
     $('.progress-track').setAttribute('aria-valuenow', String(count));
     $('#progresslabel').textContent = count + ' / 6 Selbstchecks gelöst';
-    $('#xpLabel').textContent = count * 100 + ' / 600 XP';
+    $('#xpLabel').textContent = count * pointsPerCheck + ' / ' + (6 * pointsPerCheck) + ' XP';
     $('#navScoreBadge').textContent = count + ' / 6';
     if (count === 6 && !celebrated) { celebrated = true; confetti(); }
     if (count < 6) celebrated = false;
@@ -1734,7 +1735,7 @@
     }
     const allCorrect = correct === total;
     feedback.className = 'feedback ' + (allCorrect ? 'correct' : 'wrong');
-    feedback.textContent = allCorrect ? 'Sehr gut – vollständig gelöst! (+100 XP)' :
+    feedback.textContent = allCorrect ? 'Sehr gut – vollständig gelöst! (+' + pointsPerCheck + ' XP)' :
       (empty ? 'Bitte bearbeite alle Teilfragen. ' : '') + correct + ' von ' + total + ' richtig. ' + (hints[id] || 'Lies die Erklärungen bei den Aussagen.');
     progress(id, allCorrect);
   }));
@@ -1796,7 +1797,7 @@
     const correct = order.filter((value,index)=>value===index).length, allCorrect=correct===order.length;
     list.querySelectorAll('.sortitem').forEach((li,index)=>li.classList.add(order[index]===index?'good':'bad'));
     const feedback=$('#sortFeedback');feedback.className='feedback '+(allCorrect?'correct':'wrong');
-    feedback.textContent=allCorrect?'Perfekt! Der beispielhafte Ablauf ist richtig sortiert. (+100 XP)':
+    feedback.textContent=allCorrect?'Perfekt! Der beispielhafte Ablauf ist richtig sortiert. (+' + pointsPerCheck + ' XP)':
       correct+' von '+order.length+' Karten stehen richtig. Beginne mit der Bildung der Radikale und lasse die Kette erst danach abbrechen.';
     progress('sort',allCorrect);
   });

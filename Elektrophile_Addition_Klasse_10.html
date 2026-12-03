@@ -1393,7 +1393,7 @@
         <div class="progress-card">
           <div class="progress-top">
             <span id="progresslabel">0 / 6 Selbstchecks gelöst</span>
-            <span class="xp-pill" id="xpLabel">0 / 600 XP</span>
+            <span class="xp-pill" id="xpLabel">0 / 240 XP</span>
           </div>
           <div class="progress-track" role="progressbar" aria-label="Gelöste Selbstchecks" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
             <div class="progress-fill" id="bar"></div>
@@ -2008,7 +2008,7 @@
       <div class="num-pill">05 · Übungen & Selbstchecks</div>
       <h2>Überprüfe dein Wissen</h2>
       <p>
-        Bearbeite die Aufgaben der Reihe nach. Bei den Selbstchecks erhältst du sofort Rückmeldung und sammelst XP. Deine freien Antworten kannst du anschließend direkt mit der Musterlösung vergleichen.
+        Bearbeite die Aufgaben der Reihe nach. Jeder vollständig gelöste Selbstcheck bringt 40 XP. Deine freien Antworten kannst du anschließend direkt mit der Musterlösung vergleichen.
       </p>
 
       <!-- TASK 1 -->
@@ -2450,6 +2450,7 @@
       /* ----------------------------------------------------------------------
          3. PROGRESS, XP & CONFETTI CELEBRATION
          ---------------------------------------------------------------------- */
+      const pointsPerCheck = 40;
       const solved = new Set();
       let celebrated = false;
 
@@ -2462,7 +2463,7 @@
         $('#bar').style.width = pct + '%';
         $('.progress-track').setAttribute('aria-valuenow', count);
         $('#progresslabel').textContent = count + ' / 6 Selbstchecks gelöst';
-        $('#xpLabel').textContent = count * 100 + ' / 600 XP';
+        $('#xpLabel').textContent = count * pointsPerCheck + ' / ' + (6 * pointsPerCheck) + ' XP';
         $('#navScoreBadge').textContent = count + ' / 6';
 
         if (count === 6 && !celebrated) {
@@ -2778,7 +2779,7 @@
             fields.length +
             ' richtig. ' +
             (allOk
-              ? 'Sehr gut – vollständig gelöst! (+100 XP)'
+              ? 'Sehr gut – vollständig gelöst! (+' + pointsPerCheck + ' XP)'
               : missing
               ? 'Bitte beantworte auch die offenen Felder.'
               : 'Überprüfe die rot markierten Antworten.');
@@ -2914,7 +2915,7 @@
         const allOk = n === cards.length;
         const fb = $('#sortFeedback');
         fb.textContent = allOk
-          ? 'Perfekt! Alle 5 Schritte sind in der richtigen Reihenfolge (D → B → E → A → C). (+100 XP)'
+          ? 'Perfekt! Alle 5 Schritte sind in der richtigen Reihenfolge (D → B → E → A → C). (+' + pointsPerCheck + ' XP)'
           : n +
             ' von ' +
             cards.length +
