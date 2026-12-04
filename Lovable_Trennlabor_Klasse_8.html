@@ -1,0 +1,116 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trennlabor · Sechs Modellversuche · Klasse 8</title><style>
+:root{color-scheme:light;--bg:#f4f8f6;--card:#fff;--ink:#193730;--muted:#60746f;--line:#dbe7e2;--primary:#087d62;--soft:#e6f4ee;--error:#a73e2e;--bench:#f8faf8;--water:#74bfe1;--sand:#d3b16d;--stone:#81908b;--flame:#ef8c45}html[data-theme=dark]{color-scheme:dark;--bg:#142521;--card:#20332f;--ink:#eff8f4;--muted:#b9ccc6;--line:#456158;--primary:#7cdebb;--soft:#2b4c42;--error:#ffb19a;--bench:#19312c;--water:#5ba6ca;--sand:#ba9b5b;--stone:#a2afa9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}button,input{font:inherit}button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 13px;cursor:pointer;font-weight:700}button:hover{border-color:var(--primary)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8ab42;outline-offset:3px}button:disabled{opacity:.48;cursor:default}a{color:var(--primary)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px max(18px,calc((100vw - 1300px)/2));background:var(--card);border-bottom:1px solid var(--line)}.brand{font-size:1.2rem;font-weight:850}.brand span{color:var(--primary)}.bar{display:flex;align-items:center;gap:12px;font-size:.85rem}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 70px)}aside{border-right:1px solid var(--line);background:var(--card);padding:26px 14px}aside h2{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 10px 18px}.task-list{display:grid;gap:5px}.task-button{text-align:left;display:flex;align-items:center;gap:11px;width:100%;min-height:65px}.task-button[aria-current=true],.method-button[aria-pressed=true]{background:var(--soft);border-color:var(--primary)}.num{font-size:.75rem;font-weight:800;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none}.task-button small{display:block;color:var(--muted);font-weight:400}.progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary);transition:width .25s}.sideprogress{margin:30px 10px;font-size:.84rem}main{min-width:0;padding:30px clamp(18px,3vw,45px)}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin:8px 0}h2{font-size:1.2rem;margin:0 0 7px}.muted{color:var(--muted)}.mini{font-size:.83rem}.crumb{font-size:.83rem;color:var(--primary)}.taskhead{display:flex;justify-content:space-between;gap:12px}.goal{border-block:1px solid var(--line);margin:20px 0;padding:15px 0}.goal strong{display:block;color:var(--primary);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}.experiment{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:22px;align-items:start}.stage,.controls{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}.stagehead,.stagefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.scene{position:relative;background:var(--bench);border:1px solid var(--line);border-radius:8px;margin:12px 0;aspect-ratio:4/3;min-height:235px;overflow:hidden}.scene svg{width:100%;height:100%;display:block}.scene-label{position:absolute;top:10px;left:13px;font-size:.73rem;font-weight:800;letter-spacing:.07em;color:var(--muted)}.method-button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;margin:7px 0}.method-button small{display:block;color:var(--muted);font-weight:400}.primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}.primary:hover{filter:brightness(.93)}.wide{width:100%;margin-top:12px}.note{border-left:4px solid var(--primary);background:var(--soft);border-radius:7px;padding:12px;margin:12px 0}.error{border-color:var(--error);color:var(--error);background:var(--card)}label{display:block;font-weight:650;margin-top:12px}input[type=range]{width:100%;accent-color:var(--primary)}footer{margin-top:30px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}#feedback{min-height:30px}@media(max-width:980px){.experiment{grid-template-columns:1fr}.layout{grid-template-columns:190px minmax(0,1fr)}}@media(max-width:650px){.layout{display:block}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 15px}.task-list{display:flex;overflow:auto;gap:7px}.task-button{min-width:155px;width:155px}.task-button small,.sideprogress{display:none}aside h2{margin:5px 0 8px}main{padding:20px 15px}.scene{min-height:220px}header{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('stofftrennung-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script></head><body><header><div class="brand">⚗ Trennlabor<span>.</span></div><div class="bar"><a href="Stofftrennung_Klasse_8.html">Zum Lernheft</a><button id="theme" type="button">☾ Dunkelmodus</button></div></header><div class="layout"><aside><h2>Deine Aufgaben</h2><nav id="tasks" class="task-list" aria-label="Sechs Trennaufgaben"></nav><div class="sideprogress"><div id="count"></div><div class="progress"><span id="all-progress"></span></div></div></aside><main><div class="crumb" id="crumb"></div><div class="taskhead"><div><h1 id="title"></h1><div id="mixture" class="muted mini"></div></div><button id="reset" title="Versuch zurücksetzen" aria-label="Versuch zurücksetzen">↻</button></div><div class="goal"><strong>Dein Auftrag</strong><span id="goal"></span></div><div class="experiment"><section class="stage" aria-label="Versuchsaufbau"><div class="stagehead"><strong>⚗ Versuchsaufbau</strong><span id="phase" class="muted mini"></span></div><div class="scene"><span id="scene-label" class="scene-label"></span><div id="svg"></div></div><div class="stagefoot mini"><span id="progress-label"></span><span id="progress-num"></span></div><div class="progress"><span id="progress"></span></div></section><section class="controls"><h2 id="control-title"></h2><p id="control-intro" class="muted mini"></p><div id="controls"></div><div id="feedback" role="status"></div><button id="hint" type="button">💡 Ein kleiner Hinweis</button><div id="hint-text" class="note mini" hidden></div></section></div><footer>01–06 · Stoffgemische und Trennverfahren · Modellversuch, kein echtes Experiment. Beim Erhitzen im Labor nur unter Aufsicht arbeiten.</footer></main></div><script>
+const METHODS = [
+  { id: "sieben", name: "Sieben", property: "Teilchengröße" },
+  { id: "dekantieren", name: "Dekantieren", property: "Dichte" },
+  { id: "verdampfen", name: "Eindampfen", property: "Siedetemperatur" },
+  { id: "destillation", name: "Destillation", property: "Siedetemperatur" },
+  { id: "chromatographie", name: "Chromatographie", property: "Haftfähigkeit & Löslichkeit" },
+];
+
+
+const TASKS = [
+  {
+    id: "kies",
+    title: "Der Spielplatz-Sand",
+    mixture: "Sand mit Kieselsteinen",
+    mixtureType: "Gemenge (heterogen)",
+    goal: "Trenne die Kieselsteine vom feinen Sand.",
+    correct: "sieben",
+    wrong: {
+      dekantieren: "Es gibt keine Flüssigkeit, die man abgießen könnte.",
+      verdampfen: "Sand und Kies verdampfen nicht – beide bleiben fest.",
+      destillation: "Destillieren trennt Flüssigkeiten nach Siedetemperatur, nicht feste Körner.",
+      chromatographie: "Chromatographie trennt gelöste Farbstoffe, keine Steine.",
+    },
+    explanation:
+      "Die Sandkörner sind kleiner als die Maschen des Siebs und fallen hindurch. Die größeren Kieselsteine bleiben liegen. Trennprinzip: Teilchengröße.",
+  },
+  {
+    id: "schlamm",
+    title: "Trübes Pfützenwasser",
+    mixture: "Wasser mit abgesetztem Sand",
+    mixtureType: "Suspension (heterogen)",
+    goal: "Gewinne möglichst klares Wasser über dem Bodensatz.",
+    correct: "dekantieren",
+    wrong: {
+      sieben: "Die Sandkörner sind zu fein und das Wasser läuft mit ihnen durch das Sieb.",
+      verdampfen: "Dann wäre das Wasser weg – du willst es aber behalten.",
+      destillation: "Möglich, aber viel zu aufwändig. Der Sand hat sich schon abgesetzt!",
+      chromatographie: "Chromatographie trennt Farbstoffe, keinen Sand.",
+    },
+    explanation:
+      "Sand hat eine größere Dichte als Wasser und setzt sich am Boden ab (Sedimentieren). Beim vorsichtigen Abgießen bleibt der Bodensatz im Becherglas. Trennprinzip: Dichte.",
+  },
+  {
+    id: "salz",
+    title: "Salz aus dem Meer",
+    mixture: "Salzwasser",
+    mixtureType: "Lösung (homogen)",
+    goal: "Gewinne das Kochsalz aus der Lösung zurück.",
+    correct: "verdampfen",
+    wrong: {
+      sieben: "Das Salz ist gelöst – die Teilchen sind winzig und gehen durch jedes Sieb.",
+      dekantieren: "Gelöstes Salz setzt sich nicht ab. Die Lösung ist überall gleich.",
+      destillation: "Auch das klappt, aber hier interessiert nur das Salz – Eindampfen ist einfacher.",
+      chromatographie: "Salz ist farblos und soll nicht in Bestandteile getrennt werden.",
+    },
+    explanation:
+      "Wasser siedet bei 100 °C, Kochsalz erst bei 1465 °C. Beim Erhitzen verdampft das Wasser, die Salzkristalle bleiben in der Schale zurück. Trennprinzip: Siedetemperatur.",
+  },
+  {
+    id: "stift",
+    title: "Das Geheimnis des schwarzen Filzstifts",
+    mixture: "Schwarze Filzstift-Tinte",
+    mixtureType: "Lösung aus mehreren Farbstoffen",
+    goal: "Finde heraus, aus welchen Farbstoffen die Tinte besteht.",
+    correct: "chromatographie",
+    wrong: {
+      sieben: "Farbstoffteilchen sind viel zu klein für ein Sieb.",
+      dekantieren: "Die Farbstoffe sind gelöst und setzen sich nicht ab.",
+      verdampfen: "Dann bleibt nur ein schwarzer Fleck übrig – alle Farben vermischt.",
+      destillation: "Die Farbstoffe würden zusammen im Kolben zurückbleiben.",
+    },
+    explanation:
+      "Das Laufmittel steigt im Papier nach oben und nimmt die Farbstoffe mit. Farbstoffe, die gut löslich sind und schlecht am Papier haften, wandern weiter. So entstehen getrennte Farbbanden.",
+  },
+  {
+    id: "alkohol",
+    title: "Alkohol aus vergorenem Traubensaft",
+    mixture: "Wasser-Alkohol-Gemisch nach der Gärung",
+    mixtureType: "Lösung (homogen)",
+    goal: "Trenne den Alkohol (Ethanol) vom Wasser – beide Flüssigkeiten sollen erhalten bleiben.",
+    correct: "destillation",
+    boil: 78,
+    wrong: {
+      sieben: "Beide Stoffe sind flüssig und laufen zusammen durchs Sieb.",
+      dekantieren: "Alkohol und Wasser mischen sich vollständig – es gibt keine Schichten.",
+      verdampfen: "Beim Eindampfen entweicht der Alkohol in die Luft und ist verloren.",
+      chromatographie: "Das trennt Farbstoffe, aber gewinnt keine Flüssigkeiten in größerer Menge.",
+    },
+    explanation:
+      "Ethanol siedet bei 78 °C, Wasser bei 100 °C. Beim Erhitzen entsteht ein ethanolreicher Dampf, der im Kühler kondensiert und in die Vorlage tropft. Auch Wasser verdampft mit: Eine einfache Destillation liefert keinen vollständig reinen Alkohol. Trennprinzip: Siedetemperatur.",
+  },
+  {
+    id: "trinkwasser",
+    title: "Wasser auf dem Schiff",
+    mixture: "Meerwasser",
+    mixtureType: "Lösung (homogen)",
+    goal: "Gewinne salzfreies Wasser aus dem Meerwasser.",
+    correct: "destillation",
+    boil: 100,
+    wrong: {
+      sieben: "Das gelöste Salz geht durch jedes Sieb.",
+      dekantieren: "Das Salz setzt sich nicht ab – das abgegossene Wasser bleibt salzig.",
+      verdampfen: "Dabei gewinnst du das Salz, aber der Wasserdampf entweicht in die Luft.",
+      chromatographie: "Damit lassen sich keine Liter Trinkwasser gewinnen.",
+    },
+    explanation:
+      "Das Wasser verdampft bei 100 °C, wird im Kühler kondensiert und als salzfreies Destillat aufgefangen. Das Salz bleibt im Kolben zurück.",
+  },
+];
+
+(()=>{'use strict';const $=id=>document.getElementById(id);let state={idx:0,phase:'choose',selected:'sieben',p:0,on:false,temp:20,power:70,hint:false,score:{}};try{state.score=JSON.parse(localStorage.getItem('trennlabor-score')||'{}')}catch(e){}const icons={sieben:'▤',dekantieren:'◧',verdampfen:'♨',destillation:'⚗',chromatographie:'▥'};const task=()=>TASKS[state.idx];function reset(i){state.idx=i;state.phase='choose';state.selected='sieben';state.p=0;state.on=false;state.temp=20;state.power=70;state.hint=false;render()}function complete(){state.phase='done';state.on=false;state.score[task().id]=true;try{localStorage.setItem('trennlabor-score',JSON.stringify(state.score))}catch(e){}render()}function svg(method,p,on,temp){const start='<svg viewBox="0 0 400 300" role="img" aria-label="Modell des Trennvorgangs">',end='</svg>',glass='fill="none" stroke="currentColor" stroke-width="3"';if(method==='sieben'){let grains=Array.from({length:45},(_,i)=>{let fall=Math.max(0,Math.min(1,p*1.3-(i%10)/15));return `<circle cx="${137+(i*37)%125}" cy="${126+fall*(120+(i*11)%25)}" r="2.5" fill="var(--sand)"/>`}).join('');let stones=Array.from({length:7},(_,i)=>`<ellipse cx="${145+i*19}" cy="${139-(i%2)*6}" rx="9" ry="7" fill="var(--stone)"/>`).join('');return start+`<path d="M110 110H290L270 150H130Z" ${glass}/><path d="M128 150H272" stroke="currentColor" stroke-dasharray="3 3"/>${stones}${grains}<path d="M120 210V270H280V210" ${glass}/>`+end}if(method==='dekantieren'){let a=-p*65;return start+`<g transform="rotate(${a} 170 220)"><path d="M100 90V240H200V90" ${glass}/><rect x="103" y="${140+p*70}" width="94" height="${90-p*70}" fill="var(--water)" opacity=".8"/><rect x="103" y="215" width="94" height="22" fill="var(--sand)"/></g><path d="M230 170V270H320V170" ${glass}/><rect x="233" y="${267-p*75}" width="84" height="${p*75}" fill="var(--water)" opacity=".8"/>${p>.1&&p<1?'<path d="M205 145Q235 165 250 230" fill="none" stroke="var(--water)" stroke-width="5"/>':''}`+end}if(method==='verdampfen'){return start+`<path d="M150 140Q200 180 250 140" ${glass}/><path d="M155 140Q200 ${158+p*10} 245 140" fill="var(--water)" opacity="${1-p}"/><line x1="140" x2="260" y1="175" y2="175" stroke="currentColor"/>${Array.from({length:12},(_,i)=>`<rect x="${170+i*5}" y="${154+i%3*2}" width="4" height="4" fill="white" stroke="gray" opacity="${Math.max(0,p*1.6-.4)}"/>`).join('')}<rect x="190" y="210" width="20" height="45" fill="var(--stone)"/>${on?'<path d="M200 205Q185 190 200 170Q215 190 200 205" fill="var(--flame)"/>':''}`+end}if(method==='destillation'){return start+`<circle cx="90" cy="170" r="40" ${glass}/><path d="M82 132V92H98V132" ${glass}/><path d="M98 100L300 170" ${glass}/><path d="M140 105L290 157L284 175L134 124Z" fill="var(--water)" opacity=".35" stroke="currentColor"/><path d="M275 190V260H325V190" ${glass}/><rect x="278" y="${258-p*60}" width="44" height="${p*60}" fill="var(--water)"/><text x="104" y="74" fill="currentColor" font-size="14">${Math.round(temp)} °C</text><rect x="82" y="220" width="16" height="38" fill="var(--stone)"/>${on?'<path d="M90 218Q78 202 90 186Q102 202 90 218" fill="var(--flame)"/>':''}`+end}return start+`<rect x="160" y="45" width="80" height="200" fill="#faf1d9" stroke="var(--stone)"/><line x1="170" y1="210" x2="230" y2="210" stroke="var(--stone)" stroke-dasharray="4 3"/>${[.35,.58,.82].map((speed,i)=>`<circle cx="${180+i*20}" cy="${205-p*155*speed}" r="7" fill="${['#e45259','#e1b144','#518ac7'][i]}"/>`).join('')}<path d="M120 220V270H280V220" ${glass}/><rect x="125" y="${270-p*45}" width="150" height="${p*45}" fill="var(--water)" opacity=".5"/>`+end}
+function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),completed=Object.values(state.score).filter(Boolean).length;$('tasks').innerHTML=TASKS.map((x,i)=>`<button class="task-button" data-task="${i}" aria-current="${i===state.idx}"><span class="num">${state.score[x.id]?'✓':String(i+1).padStart(2,'0')}</span><span>${x.title}<small>${x.mixture}</small></span></button>`).join('');$('count').textContent=`Dein Fortschritt: ${completed} / 6`;$('all-progress').style.width=completed/6*100+'%';$('crumb').textContent=`Stofftrennung / Aufgabe ${String(state.idx+1).padStart(2,'0')}`;$('title').textContent=t.title;$('mixture').textContent=t.mixture+' · '+t.mixtureType;$('goal').textContent=t.goal;$('phase').textContent=state.phase==='done'?'Abgeschlossen':state.phase==='run'?'Versuch läuft':'Bereit';$('scene-label').textContent=method.name.toUpperCase();$('svg').innerHTML=svg(state.selected,state.p,state.on,state.temp);$('progress-label').textContent=state.phase==='done'?'Trennung abgeschlossen':state.phase==='choose'?'Ausgangszustand':'Trennfortschritt';$('progress-num').textContent=Math.round(state.p*100)+' %';$('progress').style.width=state.p*100+'%';$('control-title').textContent=state.phase==='choose'?'Das passende Verfahren':state.phase==='done'?'Gut getrennt!':'Jetzt bist du dran';$('control-intro').textContent=state.phase==='choose'?'Welche Stoffeigenschaft kannst du nutzen?':method.name;$('hint').hidden=state.phase==='done';$('hint-text').hidden=!state.hint||state.phase==='done';$('hint-text').textContent='Achte auf '+METHODS.find(m=>m.id===t.correct).property.toLowerCase()+'. Entscheidend ist, welchen Stoff du behalten möchtest.';let c='';if(state.phase==='choose'){c=METHODS.map(m=>`<button class="method-button" data-method="${m.id}" aria-pressed="${state.selected===m.id}"><span>${icons[m.id]} <strong>${m.name}</strong><small>${m.property}</small></span>${state.selected===m.id?'✓':''}</button>`).join('')+'<button class="primary wide" id="start">▶ Versuch starten</button>'}else if(state.phase==='done'){c=`<div class="note">✓ ${t.explanation}</div><button class="primary wide" id="next">${state.idx<5?'Nächste Aufgabe':'Zur ersten Aufgabe'} →</button><p class="mini">${completed} von 6 Versuchen abgeschlossen</p>`}else{c=`<p class="note">${state.selected==='sieben'?'Schüttle das Sieb, bis der Sand hindurchgefallen ist.':state.selected==='dekantieren'?'Gieße die klare Flüssigkeit vorsichtig ab. Der Bodensatz bleibt zurück.':state.selected==='chromatographie'?'Das Laufmittel steigt im Papier auf und nimmt die Farbstoffe mit.':'Erhitze das Gemisch und beobachte den Trennvorgang.'}</p>`;if(state.selected==='sieben')c+='<button class="primary wide" id="shake">Sieb schütteln</button>';else if(state.selected==='dekantieren')c+=`<label>Becherglas kippen<input id="tilt" type="range" min="0" max="100" value="${Math.round(state.p*100)}"></label>`;else c+=`<button class="primary wide" id="toggle">${state.on?'⏸ Versuch pausieren':state.selected==='chromatographie'?'▶ Papier eintauchen':'▶ Erhitzen starten'}</button>`;if(state.selected==='destillation')c+=`<label>Heizleistung · Ziel ${Math.round(20+state.power*1.1)} °C<input id="power" type="range" min="0" max="100" value="${state.power}"></label><p id="dist-note" class="mini muted">${state.temp>95&&t.boil===78?'Zu heiß: Senke die Heizleistung für ein ethanolreiches Destillat.':state.temp<(t.boil||100)-2?'Die Flüssigkeit wird erwärmt.':'Dampf kondensiert im Kühler.'}</p><p class="mini muted">Vereinfachtes Modell: Ethanol und Wasser werden nicht vollständig rein getrennt.</p>`};$('controls').innerHTML=c;document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>reset(Number(b.dataset.task)));document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{state.selected=b.dataset.method;render()});let start=$('start');if(start)start.onclick=()=>{if(state.selected===t.correct){state.phase='run';render()}else{$('feedback').textContent=t.wrong[state.selected]||'Dieses Verfahren passt nicht zum Ziel.';$('feedback').className='note error'}};let next=$('next');if(next)next.onclick=()=>reset(state.idx<5?state.idx+1:0);let shake=$('shake');if(shake)shake.onclick=()=>{state.p=Math.min(1,state.p+.12);state.p>=1?complete():render()};let tilt=$('tilt');if(tilt)tilt.oninput=e=>{state.p=Number(e.target.value)/100;if(state.p>=1)complete();else{$('svg').innerHTML=svg(state.selected,state.p,state.on,state.temp);$('progress').style.width=state.p*100+'%';$('progress-num').textContent=Math.round(state.p*100)+' %'}};let toggle=$('toggle');if(toggle)toggle.onclick=()=>{state.on=!state.on;render()};let power=$('power');if(power)power.oninput=e=>{state.power=Number(e.target.value);power.parentElement.firstChild.textContent='Heizleistung · Ziel '+Math.round(20+state.power*1.1)+' °C'};$('feedback').textContent='';$('feedback').className='';};$('reset').onclick=()=>reset(state.idx);$('hint').onclick=()=>{state.hint=!state.hint;render()};$('theme').onclick=()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;try{localStorage.setItem('stofftrennung-theme',x)}catch(e){}theme()};function theme(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀ Hellmodus':'☾ Dunkelmodus'}theme();setInterval(()=>{if(state.phase!=='run'||!state.on)return;if(state.selected==='destillation'){state.temp+=(20+state.power*1.1-state.temp)*.08;let b=task().boil||100;if(state.temp>=b-2&&!(b<100&&state.temp>95))state.p=Math.min(1,state.p+.012)}else state.p=Math.min(1,state.p+.012);if(state.p>=1)complete();else{$('svg').innerHTML=svg(state.selected,state.p,state.on,state.temp);$('progress').style.width=state.p*100+'%';$('progress-num').textContent=Math.round(state.p*100)+' %';let note=document.querySelector('#dist-note');if(note)note.textContent=state.temp>95&&task().boil===78?'Zu heiß: Senke die Heizleistung für ein ethanolreiches Destillat.':state.temp<(task().boil||100)-2?'Die Flüssigkeit wird erwärmt.':'Dampf kondensiert im Kühler.'}},50);render()})();
+</script></body></html>
