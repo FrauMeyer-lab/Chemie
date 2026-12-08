@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erkenne Stoffumwandlungen und untersuche, was mit Masse und Energie passiert.">
+  <title>Vom Edukt zum Produkt · Chemie Klasse 8</title>
+  <link rel="stylesheet" href="klasse8-lernhefte.css">
+  <script src="klasse8-lernhefte.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="top" aria-label="Seitennavigation"><a href="Lernlandkarte_Klasse_8.html#edukt">← Lernlandkarte</a><button type="button" id="theme" aria-pressed="false">Dunkelmodus</button></nav>
+      <span class="label">Klasse 8 · 3.1 · Lernheft</span>
+      <h1>Vom Edukt zum Produkt</h1>
+      <p>Erkenne Stoffumwandlungen und untersuche, was mit Masse und Energie passiert.</p>
+    </div>
+  </header>
+  <main class="wrap sheet">
+    <nav aria-label="Kapitel im Heft"><ul class="jump"><li><a href="#reaktion">Stoffumwandlung und Wortgleichung</a></li><li><a href="#masse">Dalton und Massenerhaltung</a></li><li><a href="#energie">Energie und Katalysatoren</a></li><li><a href="#lerncheck">Lerncheck</a></li></ul></nav>
+    <section class="unit" id="reaktion" aria-labelledby="title-reaktion">
+      <h2 id="title-reaktion">Stoffumwandlung und Wortgleichung</h2><p><strong>Vergleiche, was sich beim Schmelzen von Eis und beim Rosten von Eisen verändert.</strong></p><p>Beim Schmelzen ändert sich der Aggregatzustand. Eis und flüssiges Wasser bestehen aus demselben Stoff. Beim Rosten entstehen neue Stoffe mit anderen Eigenschaften. Ausgangsstoffe heißen <strong>Edukte</strong>, die neu gebildeten Stoffe <strong>Produkte</strong>. Eine Wortgleichung ordnet Stoffnamen nach dem Muster Edukt + Edukt → Produkt. Beispiel: Kupfer + Sauerstoff → Kupferoxid. Eine Reaktion ist umkehrbar, wenn aus ihren Produkten unter geeigneten Bedingungen die ursprünglichen Edukte zurückgebildet werden können.</p>
+      <div class="model"><h3>Wortgleichung lesen</h3><p class="equation">Kupfer + Sauerstoff → Kupferoxid</p><p><strong>Links:</strong> Edukte · <strong>Rechts:</strong> Produkt</p><details><summary>Modellbeispiel zur Umkehrbarkeit</summary><p>Blaues Kupfer(II)-sulfat-Pentahydrat kann beim Erwärmen Kristallwasser abgeben. Es entsteht weißes, wasserfreies Kupfer(II)-sulfat. Durch Zugabe von Wasser kann sich die blaue wasserhaltige Form wieder bilden.</p></details></div>
+      <div class="block"><label for="task-reaktion"><strong>Aufgabe.</strong> Begründe mit je einem Satz, warum das Lösen von Salz in Wasser ein physikalischer Vorgang und das Rosten von Eisen eine chemische Reaktion ist.</label><textarea id="task-reaktion" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Durch Eindampfen lässt sich das Salz aus der Lösung zurückgewinnen. Beim Rosten bilden sich neue Eisenverbindungen mit anderen Eigenschaften.</p></details></div>
+    </section>
+    <section class="unit" id="masse" aria-labelledby="title-masse">
+      <h2 id="title-masse">Dalton und Massenerhaltung</h2><p><strong>Im Teilchenmodell kannst du verfolgen, wo die Atome nach der Reaktion sind.</strong></p><p>Im Dalton-Modell bestehen Stoffe aus Atomen. Bei einer chemischen Reaktion werden Atome neu angeordnet. Von jeder Atomsorte bleibt die Anzahl gleich. Im geschlossenen System bleibt deshalb die Gesamtmasse gleich. Im offenen Gefäß kann die gemessene Masse steigen, wenn ein Stoff aus der Luft gebunden wird, oder sinken, wenn ein Gas entweicht.</p>
+      <div class="model"><h3>Virtuelle Waage</h3><p>Ein Ansatz mit Gefäß wiegt zu Beginn 120 g. Die Reaktion setzt im Modell 4 g CO₂ frei. Vergleiche beide Gefäße.</p><div class="model-controls"><label for="system">Gefäß</label><select id="system"><option value="geschlossen">Geschlossen</option><option value="offen">Offen</option></select></div><output id="mass-result" aria-live="polite"></output><noscript>Geschlossen: 120 g. Offen: 116 g im Gefäß und 4 g CO₂ in der Umgebung.</noscript></div>
+      <div class="block"><label for="task-masse"><strong>Aufgabe.</strong> Beim Erhitzen nimmt Kupfer in einem offenen Gefäß Sauerstoff aus der Luft auf. Erkläre, warum das feste Produkt schwerer als das ursprüngliche Kupfer ist.</label><textarea id="task-masse" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Das feste Kupferoxid enthält außer dem Kupfer auch den gebundenen Sauerstoff. Die Gesamtmasse aus Kupfer und aufgenommenem Sauerstoff bleibt erhalten.</p></details></div>
+    </section>
+    <section class="unit" id="energie" aria-labelledby="title-energie">
+      <h2 id="title-energie">Energie und Katalysatoren</h2><p><strong>Untersuche im Modell, wie sich Reaktionstyp, Aktivierungsenergie und Produkte unterscheiden.</strong></p><p>Bei einer exothermen Reaktion gibt das System Energie an die Umgebung ab. Bei einer endothermen Reaktion nimmt es Energie auf. Energie bleibt insgesamt erhalten. Sie wird übertragen oder umgewandelt, zum Beispiel von chemischer Energie in Wärme- und Lichtenergie. Auch elektrische Energie kann eine Reaktion antreiben. Zum Start einer Reaktion ist häufig Aktivierungsenergie nötig. Ein Katalysator ermöglicht einen Reaktionsweg mit geringerer Aktivierungsenergie und wird dabei insgesamt nicht verbraucht. Eine höhere Temperatur kann Reaktionen beschleunigen, weil mehr Teilchen bei Zusammenstößen die nötige Energie erreichen.</p>
+      <div class="model"><h3>Interaktives Energiediagramm</h3><div class="model-controls"><label for="energy-type">Reaktionstyp</label><select id="energy-type"><option value="exo">Exotherm</option><option value="endo">Endotherm</option></select><label><input id="catalyst" type="checkbox"> Mit Katalysator</label></div><canvas id="energy-graph" width="590" height="250" role="img" aria-label="Schematischer Energieverlauf einer chemischen Reaktion" aria-describedby="energy-result">Der Energieverlauf steht unter dem Diagramm.</canvas><output id="energy-result" aria-live="polite"></output><noscript>Exotherm: Produkte liegen tiefer als Edukte. Endotherm: Produkte liegen höher. Ein Katalysator senkt den Gipfel der Kurve.</noscript></div>
+      <div class="block"><label for="task-energie"><strong>Aufgabe.</strong> Vergleiche im Diagramm eine exotherme Reaktion mit und ohne Katalysator. Beschreibe, was sich an der Kurve verändert.</label><textarea id="task-energie" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Der Gipfel liegt mit Katalysator tiefer. Edukte und Produkte behalten ihre Energieniveaus. Die abgegebene Energie bleibt gleich.</p></details></div>
+    </section>
+    <section class="quiz" id="lerncheck" aria-labelledby="check-title">
+      <h2 id="check-title">Lerncheck</h2>
+      <form>
+        <fieldset data-answer="1"><legend>Welcher Vorgang ist eine chemische Reaktion?</legend>
+          <label><input type="radio" name="check-0" value="0" required> Wasser gefriert</label>
+          <label><input type="radio" name="check-0" value="1" required> Eisen rostet</label>
+          <label><input type="radio" name="check-0" value="2" required> Zucker löst sich in Wasser</label>
+          <output aria-live="polite" data-explanation="Beim Rosten entstehen neue Stoffe mit anderen Eigenschaften."></output>
+        </fieldset>
+        <fieldset data-answer="1"><legend>Welche Masse zeigt die Waage nach einer Reaktion an, wenn das geschlossene System vorher 120 g wiegt?</legend>
+          <label><input type="radio" name="check-1" value="0" required> Weniger als 120 g</label>
+          <label><input type="radio" name="check-1" value="1" required> Genau 120 g</label>
+          <label><input type="radio" name="check-1" value="2" required> Mehr als 120 g</label>
+          <output aria-live="polite" data-explanation="Die Atome werden neu angeordnet. Im geschlossenen System bleibt die Gesamtmasse gleich."></output>
+        </fieldset>
+        <fieldset data-answer="0"><legend>Was ändert ein Katalysator?</legend>
+          <label><input type="radio" name="check-2" value="0" required> Die Aktivierungsenergie</label>
+          <label><input type="radio" name="check-2" value="1" required> Die Energiedifferenz zwischen Edukten und Produkten</label>
+          <label><input type="radio" name="check-2" value="2" required> Die Atomsorten</label>
+          <output aria-live="polite" data-explanation="Der Katalysator ermöglicht einen Reaktionsweg mit kleinerer Aktivierungsenergie."></output>
+        </fieldset>
+        <button type="submit">Antworten prüfen</button><output class="score" aria-live="polite"></output>
+      </form>
+    </section>
+    <nav class="end" aria-label="Weiterlernen"><a href="Lernlandkarte_Klasse_8.html#edukt">← Zur Lernlandkarte</a><a href="Luft_und_Verbrennung_Klasse_8.html">Luft und Verbrennung →</a></nav>
+  </main>
+  <footer class="wrap sheet">Die Antworten in den Textfeldern werden auf dieser Seite nicht gespeichert.</footer>
+</body>
+</html>

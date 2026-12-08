@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zähle Atome, gleiche Reaktionsgleichungen aus und rechne mit Stoffmengen.">
+  <title>Stöchiometrie · Chemie Klasse 8</title>
+  <link rel="stylesheet" href="klasse8-lernhefte.css">
+  <script src="klasse8-lernhefte.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="top" aria-label="Seitennavigation"><a href="Lernlandkarte_Klasse_8.html#mol">← Lernlandkarte</a><button type="button" id="theme" aria-pressed="false">Dunkelmodus</button></nav>
+      <span class="label">Klasse 8 · 3.4 · Erste Fassung</span>
+      <h1>Stöchiometrie</h1>
+      <p>Zähle Atome, gleiche Reaktionsgleichungen aus und rechne mit Stoffmengen.</p>
+    </div>
+  </header>
+  <main class="wrap sheet">
+    <nav aria-label="Kapitel im Heft"><ul class="jump"><li><a href="#gleichungen">Reaktionsgleichungen ausgleichen</a></li><li><a href="#stoffmenge">Stoffmenge, Masse und molares Volumen</a></li><li><a href="#verhaeltnis">Konstante Massenverhältnisse</a></li><li><a href="#lerncheck">Lerncheck</a></li></ul></nav>
+    <section class="unit" id="gleichungen" aria-labelledby="title-gleichungen">
+      <h2 id="title-gleichungen">Reaktionsgleichungen ausgleichen</h2><p><strong>Zähle auf beiden Seiten die Atome jeder Sorte.</strong></p><p>Beim Ausgleichen bleiben die Stoffformeln fest. Faktoren vor den Formeln geben die Verhältnisse an: 2 H₂ + O₂ → 2 H₂O. Links und rechts stehen je vier H-Atome und zwei O-Atome. Im Dalton-Modell erklärt das die Massenerhaltung.</p>
+      <div class="model" id="balance"><h3>Atome beim Ausgleichen zählen</h3><p class="equation"><input type="number" aria-label="Faktor vor Magnesium" min="1" max="20" required value="1" inputmode="numeric"> Mg + <input type="number" aria-label="Faktor vor Sauerstoff" min="1" max="20" required value="1" inputmode="numeric"> O₂ → <input type="number" aria-label="Faktor vor Magnesiumoxid" min="1" max="20" required value="1" inputmode="numeric"> MgO</p><output id="balance-result" aria-live="polite"></output></div>
+      <div class="block"><label for="task-gleichungen"><strong>Aufgabe.</strong> Ergänze die kleinsten ganzzahligen Faktoren: __ Al + __ O₂ → __ Al₂O₃.</label><textarea id="task-gleichungen" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>4 Al + 3 O₂ → 2 Al₂O₃. Auf beiden Seiten stehen vier Al-Atome und sechs O-Atome.</p></details></div>
+    </section>
+    <section class="unit" id="stoffmenge" aria-labelledby="title-stoffmenge">
+      <h2 id="title-stoffmenge">Stoffmenge, Masse und molares Volumen</h2><p><strong>Verbinde die Teilchenanzahl mit messbaren Größen.</strong></p><p>Ein Mol enthält exakt 6,02214076 · 10²³ festgelegte Teilchen. Die Avogadro-Konstante N<sub>A</sub> gibt die Teilchenanzahl pro Mol an. Für die Stoffmenge n gilt n = m ÷ M, wenn m die Masse und M die molare Masse ist. Für Gase gilt außerdem n = V ÷ V<sub>m</sub>. Das molare Volumen V<sub>m</sub> hängt von Temperatur und Druck ab. In dieser Aufgabe darfst du bei den angegebenen Bedingungen mit 24 L/mol rechnen.</p>
+      
+      <div class="block"><label for="task-stoffmenge"><strong>Aufgabe.</strong> Berechne die Stoffmenge für 36 g Wasser (M = 18 g/mol) und für 48 L eines Gases (Vₘ = 24 L/mol).</label><textarea id="task-stoffmenge" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Wasser: 36 g ÷ 18 g/mol = 2 mol. Gas: 48 L ÷ 24 L/mol = 2 mol.</p></details></div>
+    </section>
+    <section class="unit" id="verhaeltnis" aria-labelledby="title-verhaeltnis">
+      <h2 id="title-verhaeltnis">Konstante Massenverhältnisse</h2><p><strong>Nutze ein Teilchenverhältnis, um ein Massenverhältnis zu erklären.</strong></p><p>Eine chemische Verbindung hat eine feste Zusammensetzung. Ein Wassermolekül enthält zwei H-Atome und ein O-Atom. Mit den gerundeten Atommassen 1 u und 16 u ergibt sich für Wasser ein Massenverhältnis Wasserstoff zu Sauerstoff von 2 : 16, also 1 : 8.</p>
+      
+      <div class="block"><label for="task-verhaeltnis"><strong>Aufgabe.</strong> Bestimme die Massenanteile in 18 g Wasser und überprüfe das Massenverhältnis.</label><textarea id="task-verhaeltnis" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Die 18 g Wasser enthalten 2 g Wasserstoff und 16 g Sauerstoff (jeweils als gebundene Atome). Das Verhältnis ist 1 : 8.</p></details></div>
+    </section>
+    <section class="quiz" id="lerncheck" aria-labelledby="check-title">
+      <h2 id="check-title">Lerncheck</h2>
+      <form>
+        <fieldset data-answer="2"><legend>Was darfst du beim Ausgleichen verändern?</legend>
+          <label><input type="radio" name="check-0" value="0" required> Indizes in den Formeln</label>
+          <label><input type="radio" name="check-0" value="1" required> Elementsymbole</label>
+          <label><input type="radio" name="check-0" value="2" required> Faktoren vor den Formeln</label>
+          <output aria-live="polite" data-explanation="Die Faktoren verändern die Teilchenzahl. Die Formeln bleiben erhalten."></output>
+        </fieldset>
+        <fieldset data-answer="0"><legend>Welche Stoffmenge hat eine Probe mit 32 g Sauerstoffgas (M = 32 g/mol)?</legend>
+          <label><input type="radio" name="check-1" value="0" required> 1 mol</label>
+          <label><input type="radio" name="check-1" value="1" required> 32 mol</label>
+          <label><input type="radio" name="check-1" value="2" required> 2 mol</label>
+          <output aria-live="polite" data-explanation="n = 32 g ÷ 32 g/mol = 1 mol."></output>
+        </fieldset>
+        <button type="submit">Antworten prüfen</button><output class="score" aria-live="polite"></output>
+      </form>
+    </section>
+    <nav class="end" aria-label="Weiterlernen"><a href="Lernlandkarte_Klasse_8.html#mol">← Zur Lernlandkarte</a></nav>
+  </main>
+  <footer class="wrap sheet">Die Antworten in den Textfeldern werden auf dieser Seite nicht gespeichert.</footer>
+</body>
+</html>

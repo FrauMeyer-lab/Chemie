@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vergleiche Metalle, beobachte Oxidation und verfolge den Weg vom Erz zum Kupfer.">
+  <title>Reaktionen der Metalle · Chemie Klasse 8</title>
+  <link rel="stylesheet" href="klasse8-lernhefte.css">
+  <script src="klasse8-lernhefte.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="top" aria-label="Seitennavigation"><a href="Lernlandkarte_Klasse_8.html#metall">← Lernlandkarte</a><button type="button" id="theme" aria-pressed="false">Dunkelmodus</button></nav>
+      <span class="label">Klasse 8 · 3.3 · Erste Fassung</span>
+      <h1>Reaktionen der Metalle</h1>
+      <p>Vergleiche Metalle, beobachte Oxidation und verfolge den Weg vom Erz zum Kupfer.</p>
+    </div>
+  </header>
+  <main class="wrap sheet">
+    <nav aria-label="Kapitel im Heft"><ul class="jump"><li><a href="#metalle">Eigenschaften und Einteilung</a></li><li><a href="#oxidation">Schnelle und langsame Oxidation</a></li><li><a href="#kupfer">Vom Erz zum Kupfer</a></li><li><a href="#lerncheck">Lerncheck</a></li></ul></nav>
+    <section class="unit" id="metalle" aria-labelledby="title-metalle">
+      <h2 id="title-metalle">Eigenschaften und Einteilung</h2><p><strong>Unterscheide zwei Möglichkeiten, Metalle einzuteilen.</strong></p><p>Typische Eigenschaften von Metallen sind elektrische Leitfähigkeit und metallischer Glanz. Für die Einteilung in Leicht- und Schwermetalle dient die Dichte. In dieser Unterrichtseinheit unterscheiden wir edlere und unedlere Metalle danach, wie leicht sie mit Sauerstoff reagieren. Gold reagiert unter üblichen Bedingungen kaum mit Sauerstoff. Magnesium ist deutlich reaktionsfreudiger.</p>
+      
+      <div class="block"><label for="task-metalle"><strong>Aufgabe.</strong> Aluminium hat eine geringere Dichte als Kupfer. Was lässt sich daraus über die Reaktionsfreudigkeit mit Sauerstoff ableiten?</label><textarea id="task-metalle" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Aus der Dichte allein lässt sich keine Reaktionsfreudigkeit ableiten. Die beiden Einteilungen beruhen auf verschiedenen Eigenschaften.</p></details></div>
+    </section>
+    <section class="unit" id="oxidation" aria-labelledby="title-oxidation">
+      <h2 id="title-oxidation">Schnelle und langsame Oxidation</h2><p><strong>Vergleiche das Glühen von Eisenwolle mit dem Rosten eines Eisennagels.</strong></p><p>Metall + Sauerstoff → Metalloxid beschreibt die Oxidation eines Metalls. Erhitzte Eisenwolle kann schnell mit Sauerstoff reagieren und dabei glühen. Eisen rostet in Gegenwart von Wasser und Sauerstoff meist langsam. Rost enthält verschiedene Eisenverbindungen, darunter wasserhaltige Eisenoxide.</p>
+      
+      <div class="block"><label for="task-oxidation"><strong>Aufgabe.</strong> Nenne eine Gemeinsamkeit und einen Unterschied der beiden Vorgänge.</label><textarea id="task-oxidation" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>In beiden Fällen reagiert Eisen mit Sauerstoff. Die Eisenwolle reagiert schnell und glüht. Rosten verläuft meist langsam und benötigt Feuchtigkeit.</p></details></div>
+    </section>
+    <section class="unit" id="kupfer" aria-labelledby="title-kupfer">
+      <h2 id="title-kupfer">Vom Erz zum Kupfer</h2><p><strong>Verfolge den Sauerstoff im Reaktionsschema.</strong></p><p>Erze sind natürliche Rohstoffe, die Metallverbindungen enthalten. Aus einem Metalloxid kann das Metall gewonnen werden, indem ihm Sauerstoff entzogen wird. Ein Modellbeispiel für die Sauerstoffübertragung lautet: Kupfer(II)-oxid + Magnesium → Kupfer + Magnesiumoxid.</p>
+      <div class="model"><h3>Sauerstoff im Reaktionsschema verfolgen</h3><label for="oxygen-recipient">Welches Edukt nimmt Sauerstoff auf?</label> <select id="oxygen-recipient"><option value="">Wähle ein Edukt</option><option value="cuo">Kupfer(II)-oxid</option><option value="mg">Magnesium</option></select><output id="oxygen-result" aria-live="polite"></output></div>
+      <div class="block"><label for="task-kupfer"><strong>Aufgabe.</strong> Benenne den Stoff, der Sauerstoff abgibt, und den Stoff, der Sauerstoff aufnimmt.</label><textarea id="task-kupfer" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Kupfer(II)-oxid gibt Sauerstoff ab. Magnesium nimmt ihn auf.</p></details></div>
+    </section>
+    <section class="quiz" id="lerncheck" aria-labelledby="check-title">
+      <h2 id="check-title">Lerncheck</h2>
+      <form>
+        <fieldset data-answer="1"><legend>Welches Kriterium unterscheidet Leicht- und Schwermetalle?</legend>
+          <label><input type="radio" name="check-0" value="0" required> Farbe</label>
+          <label><input type="radio" name="check-0" value="1" required> Dichte</label>
+          <label><input type="radio" name="check-0" value="2" required> Leitfähigkeit</label>
+          <output aria-live="polite" data-explanation="Die Einteilung beruht auf der Dichte."></output>
+        </fieldset>
+        <fieldset data-answer="0"><legend>Welches Produkt entsteht bei der Sauerstoffübertragung auf Magnesium?</legend>
+          <label><input type="radio" name="check-1" value="0" required> Magnesiumoxid</label>
+          <label><input type="radio" name="check-1" value="1" required> Sauerstoff</label>
+          <label><input type="radio" name="check-1" value="2" required> Kupferoxid</label>
+          <output aria-live="polite" data-explanation="Magnesium nimmt Sauerstoff auf und bildet Magnesiumoxid."></output>
+        </fieldset>
+        <button type="submit">Antworten prüfen</button><output class="score" aria-live="polite"></output>
+      </form>
+    </section>
+    <nav class="end" aria-label="Weiterlernen"><a href="Lernlandkarte_Klasse_8.html#metall">← Zur Lernlandkarte</a><a href="Stoechiometrie_Klasse_8.html">Stöchiometrie →</a></nav>
+  </main>
+  <footer class="wrap sheet">Die Antworten in den Textfeldern werden auf dieser Seite nicht gespeichert.</footer>
+</body>
+</html>
