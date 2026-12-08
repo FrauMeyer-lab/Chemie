@@ -1,6 +1,99 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trennlabor · Sechs Modellversuche · Klasse 8</title><style>
 :root{color-scheme:light;--bg:#f4f8f6;--card:#fff;--ink:#193730;--muted:#60746f;--line:#dbe7e2;--primary:#087d62;--soft:#e6f4ee;--error:#a73e2e;--bench:#f8faf8;--water:#74bfe1;--sand:#d3b16d;--stone:#81908b;--flame:#ef8c45}html[data-theme=dark]{color-scheme:dark;--bg:#142521;--card:#20332f;--ink:#eff8f4;--muted:#b9ccc6;--line:#456158;--primary:#7cdebb;--soft:#2b4c42;--error:#ffb19a;--bench:#19312c;--water:#5ba6ca;--sand:#ba9b5b;--stone:#a2afa9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}button,input{font:inherit}button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 13px;cursor:pointer;font-weight:700}button:hover{border-color:var(--primary)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8ab42;outline-offset:3px}button:disabled{opacity:.48;cursor:default}a{color:var(--primary)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px max(18px,calc((100vw - 1300px)/2));background:var(--card);border-bottom:1px solid var(--line)}.brand{font-size:1.2rem;font-weight:850}.brand span{color:var(--primary)}.bar{display:flex;align-items:center;gap:12px;font-size:.85rem}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 70px)}aside{border-right:1px solid var(--line);background:var(--card);padding:26px 14px}aside h2{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 10px 18px}.task-list{display:grid;gap:5px}.task-button{text-align:left;display:flex;align-items:center;gap:11px;width:100%;min-height:65px}.task-button[aria-current=true],.method-button[aria-pressed=true]{background:var(--soft);border-color:var(--primary)}.num{font-size:.75rem;font-weight:800;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none}.task-button small{display:block;color:var(--muted);font-weight:400}.progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary);transition:width .25s}.sideprogress{margin:30px 10px;font-size:.84rem}main{min-width:0;padding:30px clamp(18px,3vw,45px)}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin:8px 0}h2{font-size:1.2rem;margin:0 0 7px}.muted{color:var(--muted)}.mini{font-size:.83rem}.crumb{font-size:.83rem;color:var(--primary)}.taskhead{display:flex;justify-content:space-between;gap:12px}.goal{border-block:1px solid var(--line);margin:20px 0;padding:15px 0}.goal strong{display:block;color:var(--primary);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}.experiment{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:22px;align-items:start}.stage,.controls{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}.stagehead,.stagefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.scene{position:relative;background:var(--bench);border:1px solid var(--line);border-radius:8px;margin:12px 0;aspect-ratio:4/3;min-height:235px;overflow:hidden}.scene svg{width:100%;height:100%;display:block}#sketch{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:crosshair}#sketch .student-line{fill:none;stroke:#d14747;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#sketch .solution-line{fill:none;stroke:#078a69;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.scene-label{z-index:3;pointer-events:none;position:absolute;top:10px;left:13px;font-size:.73rem;font-weight:800;letter-spacing:.07em;color:var(--muted)}.method-button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;margin:7px 0}.method-button small{display:block;color:var(--muted);font-weight:400}.primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}.primary:hover{filter:brightness(.93)}.wide{width:100%;margin-top:12px}.note{border-left:4px solid var(--primary);background:var(--soft);border-radius:7px;padding:12px;margin:12px 0}.error{border-color:var(--error);color:var(--error);background:var(--card)}label{display:block;font-weight:650;margin-top:12px}input[type=range]{width:100%;accent-color:var(--primary)}footer{margin-top:30px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}#feedback{min-height:30px}[hidden]{display:none!important}.sketch-tools{margin:12px 0 17px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.sketch-tools p{margin:7px 0}.sketch-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.sketch-tools textarea{display:block;width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px;font:inherit}.sketch-tools .mini{line-height:1.45}@media(max-width:980px){.experiment{grid-template-columns:1fr}.layout{grid-template-columns:190px minmax(0,1fr)}}@media(max-width:650px){.layout{display:block}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 15px}.task-list{display:flex;overflow:auto;gap:7px}.task-button{min-width:155px;width:155px}.task-button small,.sideprogress{display:none}aside h2{margin:5px 0 8px}main{padding:20px 15px}.scene{min-height:220px}header{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('stofftrennung-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script></head><body><header><div class="brand">⚗ Trennlabor<span>.</span></div><div class="bar"><a href="Stofftrennung_Klasse_8.html">Zum Lernheft</a><button id="theme" type="button">☾ Dunkelmodus</button></div></header><div class="layout"><aside><h2>Deine Aufgaben</h2><nav id="tasks" class="task-list" aria-label="Sechs Trennaufgaben"></nav><div class="sideprogress"><div id="count"></div><div class="progress"><span id="all-progress"></span></div></div></aside><main><div class="crumb" id="crumb"></div><div class="taskhead"><div><h1 id="title"></h1><div id="mixture" class="muted mini"></div></div><button id="reset" title="Versuch zurücksetzen" aria-label="Versuch zurücksetzen">↻</button></div><div class="goal"><strong>Dein Auftrag</strong><span id="goal"></span></div><div class="experiment"><section class="stage" aria-label="Versuchsaufbau"><div class="stagehead"><strong>⚗ Versuchsaufbau</strong><span id="phase" class="muted mini"></span></div><div class="scene"><span id="scene-label" class="scene-label"></span><div id="svg"></div><svg id="sketch" viewBox="0 0 600 400" aria-label="Zeichenfläche für den Kühlwasserweg" hidden></svg></div><div id="sketch-tools" class="sketch-tools" hidden><strong>Skizzenauftrag: Kühlwasserweg</strong><p class="mini">Zeichne mit Finger oder Maus Pfeile an die beiden Wasseranschlüsse und durch das äußere Rohr. Wo strömt Wasser hinein, wo verlässt es die Anlage?</p><div class="sketch-actions"><button id="clear-sketch" type="button">Skizze löschen</button><button id="check-sketch" type="button" disabled>Skizze vergleichen</button></div><p id="sketch-feedback" class="mini" role="status">Zeichne mindestens zwei Pfeile, bevor du vergleichst.</p><label for="outer-answer">Erkläre: Wozu dient das äußere Rohr um das innere Rohr?</label><textarea id="outer-answer" placeholder="Meine Erklärung …"></textarea><label for="direction-answer">Erkläre: Bei welchem Anschluss beginnt der Wasserfluss – A oben oder B unten? Warum?</label><textarea id="direction-answer" placeholder="Meine Begründung …"></textarea><div class="sketch-actions"><button id="check-reason" type="button">Erklärungen prüfen</button><button id="show-reason" type="button" hidden>Mustererklärung ansehen</button></div><p id="outer-feedback" class="mini" role="status"></p><p id="direction-feedback" class="mini" role="status"></p><div id="reason-solution" class="note mini" hidden>Das äußere Rohr bildet einen Raum für fließendes Kühlwasser um das innere Rohr. Es nimmt Wärme vom heißen Dampf auf. Der Dampf kondensiert und wird wieder flüssig. Das Wasser fließt unten bei B hinein und oben bei A hinaus. So füllt sich der äußere Raum vollständig, und Luft wird nach oben verdrängt. Der Wasserfluss läuft dem Dampf entgegen. Dieses Bauteil heißt <strong>Kühler</strong>.</div><p class="mini muted">Die Stichwortprüfung gibt Lernhinweise, keine sichere Benotung. Vergleiche deine eigene Erklärung mit der Mustererklärung.</p></div><div class="stagefoot mini"><span id="progress-label"></span><span id="progress-num"></span></div><div class="progress"><span id="progress"></span></div></section><section class="controls"><h2 id="control-title"></h2><p id="control-intro" class="muted mini"></p><div id="controls"></div><div id="feedback" role="status"></div><button id="hint" type="button">💡 Ein kleiner Hinweis</button><div id="hint-text" class="note mini" hidden></div></section></div><footer>01–06 · Stoffgemische und Trennverfahren · Modellversuch, kein echtes Experiment. Beim Erhitzen im Labor nur unter Aufsicht arbeiten.</footer></main></div><script>
+.chain-scene{display:flex;align-items:center;gap:1.5rem;margin:.75rem 0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#chain-beaker{width:94px;height:110px;flex:none;position:relative;overflow:hidden;border:3px solid #6b8d9f;border-top:0;border-radius:0 0 15px 15px;background:linear-gradient(100deg,#a1c4d533,#ffffff25,#a1c4d533)}
+#chain-beaker div{display:none;position:absolute;inset:auto 0 0}
+#chain-beaker[data-water] .chain-water{display:block;height:56%;background:linear-gradient(#8fd4ec88,#5db3d3cc)}
+#chain-beaker[data-oil] .chain-oil{display:block;height:13%;bottom:56%;background:linear-gradient(#ffdf87,#d5a944)}
+#chain-beaker[data-sand] .chain-sediment{display:block;height:16%;background:radial-gradient(circle,#795a32 13%,transparent 23%) 0 0/7px 5px,#be9a65}
+#chain-beaker[data-kies] .chain-stones{display:block;height:22%;bottom:5%;background:radial-gradient(ellipse,#65737a 36%,transparent 48%) 0 0/23px 15px}
+#chain-methods button{margin:0 .25rem .4rem 0}#chain-mixture{font-weight:750}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('stofftrennung-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script></head><body><section id="xp-transfer" hidden style="margin:1rem;padding:1rem;border:1px solid var(--line);border-radius:12px"></section><header><div class="brand">⚗ Trennlabor<span>.</span></div><div class="bar"><a href="Stofftrennung_Klasse_8.html">Zum Lernheft</a><button id="theme" type="button">☾ Dunkelmodus</button></div></header><div class="layout"><aside><p><a href="#trennketten">Zu den mehrstufigen Gemischen ↓</a></p><h2>Deine Aufgaben</h2><nav id="tasks" class="task-list" aria-label="Sechs Trennaufgaben"></nav><div class="sideprogress"><div id="count"></div><div class="progress"><span id="all-progress"></span></div></div></aside><main><div class="crumb" id="crumb"></div><div class="taskhead"><div><h1 id="title"></h1><div id="mixture" class="muted mini"></div></div><button id="reset" title="Versuch zurücksetzen" aria-label="Versuch zurücksetzen">↻</button></div><div class="goal"><strong>Dein Auftrag</strong><span id="goal"></span></div><div class="experiment"><section class="stage" aria-label="Versuchsaufbau"><div class="stagehead"><strong>⚗ Versuchsaufbau</strong><span id="phase" class="muted mini"></span></div><div class="scene"><span id="scene-label" class="scene-label"></span><div id="svg"></div><svg id="sketch" viewBox="0 0 600 400" aria-label="Zeichenfläche für den Kühlwasserweg" hidden></svg></div><div id="sketch-tools" class="sketch-tools" hidden><strong>Skizzenauftrag: Kühlwasserweg</strong><p class="mini">Zeichne mit Finger oder Maus Pfeile an die beiden Wasseranschlüsse und durch das äußere Rohr. Wo strömt Wasser hinein, wo verlässt es die Anlage?</p><div class="sketch-actions"><button id="clear-sketch" type="button">Skizze löschen</button><button id="check-sketch" type="button" disabled>Skizze vergleichen</button></div><p id="sketch-feedback" class="mini" role="status">Zeichne mindestens zwei Pfeile, bevor du vergleichst.</p><label for="outer-answer">Erkläre: Wozu dient das äußere Rohr um das innere Rohr?</label><textarea id="outer-answer" placeholder="Meine Erklärung …"></textarea><label for="direction-answer">Erkläre: Bei welchem Anschluss beginnt der Wasserfluss – A oben oder B unten? Warum?</label><textarea id="direction-answer" placeholder="Meine Begründung …"></textarea><div class="sketch-actions"><button id="check-reason" type="button">Erklärungen prüfen</button><button id="show-reason" type="button" hidden>Mustererklärung ansehen</button></div><p id="outer-feedback" class="mini" role="status"></p><p id="direction-feedback" class="mini" role="status"></p><div id="reason-solution" class="note mini" hidden>Das äußere Rohr bildet einen Raum für fließendes Kühlwasser um das innere Rohr. Es nimmt Wärme vom heißen Dampf auf. Der Dampf kondensiert und wird wieder flüssig. Das Wasser fließt unten bei B hinein und oben bei A hinaus. So füllt sich der äußere Raum vollständig, und Luft wird nach oben verdrängt. Der Wasserfluss läuft dem Dampf entgegen. Dieses Bauteil heißt <strong>Kühler</strong>.</div><p class="mini muted">Die Stichwortprüfung gibt Lernhinweise, keine sichere Benotung. Vergleiche deine eigene Erklärung mit der Mustererklärung.</p></div><div class="stagefoot mini"><span id="progress-label"></span><span id="progress-num"></span></div><div class="progress"><span id="progress"></span></div></section><section class="controls"><h2 id="control-title"></h2><p id="control-intro" class="muted mini"></p><div id="controls"></div><div id="feedback" role="status"></div><div id="single-xp"></div><button id="hint" type="button">💡 Ein kleiner Hinweis</button><div id="hint-text" class="note mini" hidden></div></section></div><footer>01–06 · Stoffgemische und Trennverfahren · Modellversuch, kein echtes Experiment. Beim Erhitzen im Labor nur unter Aufsicht arbeiten.</footer></main></div><section id="trennketten" style="max-width:1000px;margin:2rem auto;padding:1rem">
+<h2>Mehrstufige Stofftrennung</h2>
+<p>Untersuche das Ausgangsgemisch. Entscheide an jeder Station, welches Verfahren für dein nächstes Ziel geeignet ist.</p>
+<label for="chain-pick">Stoffgemisch auswählen</label> <select id="chain-pick"></select>
+<h3 id="chain-title"></h3><div class="chain-scene"><div id="chain-beaker" aria-hidden="true"><div class="chain-water"></div><div class="chain-oil"></div><div class="chain-sediment"></div><div class="chain-stones"></div></div><div id="chain-mixture"></div></div><p id="chain-kind"></p><p id="chain-goal"></p>
+<p id="chain-step"></p><div id="chain-methods"></div><p id="chain-feedback" role="status"></p>
+<h3>Getrennte Bestandteile</h3><ol id="chain-log"></ol><p id="chain-rest"></p><div id="chain-xp"></div>
+<button id="chain-reset" type="button">Trennkette neu starten</button></section>
+<script>function offerSimulationXp(id, sequence, holder) {
+  const accountOrigin = 'https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev';
+  const proof = { task: 'chem-stofftrennung-simulation-' + id + '-v1', action: 'simulation', sequence };
+  holder.replaceChildren();
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  status.textContent = 'Simulation abgeschlossen · 20 Shop-XP möglich';
+  holder.append(status);
+  if (location.origin !== accountOrigin) {
+    const link = document.createElement('a');
+    link.href = accountOrigin + '/' + location.pathname.split('/').pop() + '#xp=' + encodeURIComponent(JSON.stringify(proof));
+    link.target = '_top';
+    link.textContent = 'Mit XP-Konto speichern';
+    holder.append(link);
+    return;
+  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = '20 Shop-XP speichern';
+  const form = document.createElement('form');
+  form.hidden = true;
+  const label = document.createElement('label');
+  label.textContent = 'Persönlicher XP-Code ';
+  const code = document.createElement('input');
+  code.type = 'password';
+  code.required = true;
+  code.maxLength = 128;
+  label.append(code);
+  const login = document.createElement('button');
+  login.textContent = 'Anmelden und speichern';
+  form.append(label, login);
+  holder.append(button, form);
+  async function post(api, data) {
+    const response = await fetch('/api/' + api, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result.error), { status: response.status });
+    return result;
+  }
+  async function save() {
+    button.disabled = true;
+    try {
+      const result = await post('task', proof);
+      status.textContent = result.message;
+      form.hidden = true;
+      button.hidden = true;
+    } catch (error) {
+      status.textContent = error.status === 401 ? 'Melde dich zum Speichern mit deinem XP-Code an.' : (error.message || 'Speichern ist gerade nicht möglich.');
+      if (error.status === 401) { form.hidden = false; code.focus(); }
+    } finally { button.disabled = false; }
+  }
+  button.addEventListener('click', save);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    login.disabled = true;
+    try {
+      const state = await post('login', { code: code.value });
+      code.value = '';
+      if (state.role !== 'student') { status.textContent = 'Benutze deinen persönlichen Schülercode.'; return; }
+      await save();
+    } catch (error) { status.textContent = error.message || 'Anmeldung gerade nicht möglich.'; }
+    finally { login.disabled = false; }
+  });
+}
+if (location.hash.startsWith('#xp=')) {
+  try {
+    const saved = JSON.parse(decodeURIComponent(location.hash.slice(4)));
+    const task = /^chem-stofftrennung-simulation-([a-z-]+)-v1$/.exec(saved.task);
+    if (task && Array.isArray(saved.sequence) && saved.sequence.length <= 8 && saved.sequence.every(step => /^[a-z-]{1,24}$/.test(step))) {
+      const box = document.getElementById('xp-transfer');
+      box.hidden = false;
+      offerSimulationXp(task[1], saved.sequence, box);
+      box.scrollIntoView();
+    }
+  } catch {}
+}
+</script><script>
 const METHODS = [
   { id: "sieben", name: "Sieben", property: "Teilchengröße" },
   { id: "dekantieren", name: "Dekantieren", property: "Dichte" },
@@ -80,7 +173,7 @@ const TASKS = [
     title: "Alkohol aus vergorenem Traubensaft",
     mixture: "Wasser-Alkohol-Gemisch nach der Gärung",
     mixtureType: "Lösung (homogen)",
-    goal: "Trenne den Alkohol (Ethanol) vom Wasser – beide Flüssigkeiten sollen erhalten bleiben.",
+    goal: "Gewinne eine ethanolreiche Flüssigkeit aus dem Wasser-Alkohol-Gemisch.",
     correct: "destillation",
     boil: 78,
     wrong: {
@@ -111,7 +204,7 @@ const TASKS = [
   },
 ];
 
-(()=>{'use strict';const $=id=>document.getElementById(id);let state={idx:0,phase:'choose',selected:null,p:0,on:false,temp:20,power:70,hint:false,score:{},sketch:[],showSolution:false};try{state.score=JSON.parse(localStorage.getItem('trennlabor-score')||'{}')}catch(e){}const icons={sieben:'▤',dekantieren:'◧',verdampfen:'♨',destillation:'⚗',chromatographie:'▥'};const task=()=>TASKS[state.idx];function reset(i){state.idx=i;state.phase='choose';state.selected=null;state.p=0;state.on=false;state.temp=20;state.power=70;state.hint=false;state.sketch=[];state.showSolution=false;$('outer-answer').value='';$('direction-answer').value='';$('outer-feedback').textContent='';$('direction-feedback').textContent='';$('show-reason').hidden=true;$('reason-solution').hidden=true;render()}function complete(){state.phase='done';state.on=false;state.score[task().id]=true;try{localStorage.setItem('trennlabor-score',JSON.stringify(state.score))}catch(e){}render()}function mixtureSvg(t){
+(()=>{'use strict';const $=id=>document.getElementById(id);let state={idx:0,phase:'choose',selected:null,p:0,on:false,temp:20,power:70,hint:false,score:{},sketch:[],showSolution:false};try{state.score=JSON.parse(localStorage.getItem('trennlabor-score')||'{}')}catch(e){}const icons={sieben:'▤',dekantieren:'◧',verdampfen:'♨',destillation:'⚗',chromatographie:'▥'};const task=()=>TASKS[state.idx];function reset(i){$('single-xp').replaceChildren();state.idx=i;state.phase='choose';state.selected=null;state.p=0;state.on=false;state.temp=20;state.power=70;state.hint=false;state.sketch=[];state.showSolution=false;$('outer-answer').value='';$('direction-answer').value='';$('outer-feedback').textContent='';$('direction-feedback').textContent='';$('show-reason').hidden=true;$('reason-solution').hidden=true;render()}function complete(){state.phase='done';state.on=false;state.score[task().id]=true;try{localStorage.setItem('trennlabor-score',JSON.stringify(state.score))}catch(e){}render();offerSimulationXp('labor-'+task().id,[state.selected],$('single-xp'))}function mixtureSvg(t){
   const id=t.id;
   const isDry=id==='kies',isInk=id==='stift',isWine=id==='alkohol',isSettled=id==='schlamm',isSea=id==='trinkwasser';
   const label={kies:'Sand und Kieselsteine',schlamm:'Wasser über abgesetztem Sand',salz:'Kochsalz in Wasser gelöst',stift:'Schwarze Filzstifttinte',alkohol:'Ethanol und Wasser gemischt',trinkwasser:'Salz in Meerwasser gelöst'}[id];
@@ -181,4 +274,65 @@ function checkReasons(){
   $('show-reason').hidden=false;
 }
 function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),completed=Object.values(state.score).filter(Boolean).length;$('tasks').innerHTML=TASKS.map((x,i)=>`<button class="task-button" data-task="${i}" aria-current="${i===state.idx}"><span class="num">${state.score[x.id]?'✓':String(i+1).padStart(2,'0')}</span><span>${x.title}<small>${x.mixture}</small></span></button>`).join('');$('count').textContent=`Dein Fortschritt: ${completed} / 6`;$('all-progress').style.width=completed/6*100+'%';$('crumb').textContent=`Stofftrennung / Aufgabe ${String(state.idx+1).padStart(2,'0')}`;$('title').textContent=t.title;$('mixture').textContent=t.mixture+' · '+t.mixtureType;$('goal').textContent=t.goal;$('phase').textContent=state.phase==='done'?'Abgeschlossen':state.phase==='run'?'Versuch läuft':state.selected?'Verfahren ausgewählt':'Ausgangsgemisch';$('scene-label').textContent=method?method.name.toUpperCase():'AUSGANGSGEMISCH';$('svg').innerHTML=method?svg(state.selected,state.p,state.on,state.temp):mixtureSvg(t);const drawTask=state.selected==='destillation'&&t.correct==='destillation';$('sketch').toggleAttribute('hidden',!drawTask);$('sketch-tools').hidden=!drawTask;renderSketch();$('progress-label').textContent=state.phase==='done'?'Trennung abgeschlossen':state.phase==='choose'?'Ausgangszustand':'Trennfortschritt';$('progress-num').textContent=Math.round(state.p*100)+' %';$('progress').style.width=state.p*100+'%';$('control-title').textContent=state.phase==='choose'?'Das passende Verfahren':state.phase==='done'?'Gut getrennt!':'Jetzt bist du dran';$('control-intro').textContent=state.phase==='choose'?'Sieh dir das Gemisch an. Wähle dann ein Trennverfahren.':method.name;$('hint').hidden=state.phase==='done';$('hint-text').hidden=!state.hint||state.phase==='done';$('hint-text').textContent='Achte auf '+METHODS.find(m=>m.id===t.correct).property.toLowerCase()+'. Entscheidend ist, welchen Stoff du behalten möchtest.';let c='';if(state.phase==='choose'){c=METHODS.map(m=>`<button class="method-button" data-method="${m.id}" aria-pressed="${state.selected===m.id}"><span>${icons[m.id]} <strong>${m.name}</strong><small>${m.property}</small></span>${state.selected===m.id?'✓':''}</button>`).join('')+`<button class="primary wide" id="start" ${state.selected?'':'disabled'}>${state.selected?'▶ Versuch starten':'Wähle zuerst ein Verfahren'}</button>`}else if(state.phase==='done'){c=`<div class="note">✓ ${t.explanation}</div><button class="primary wide" id="next">${state.idx<5?'Nächste Aufgabe':'Zur ersten Aufgabe'} →</button><p class="mini">${completed} von 6 Versuchen abgeschlossen</p>`}else{c=`<p class="note">${state.selected==='sieben'?'Schüttle das Sieb, bis der Sand hindurchgefallen ist.':state.selected==='dekantieren'?'Gieße die klare Flüssigkeit vorsichtig ab. Der Bodensatz bleibt zurück.':state.selected==='chromatographie'?'Das Laufmittel steigt im Papier auf und nimmt die Farbstoffe mit.':'Erhitze das Gemisch und beobachte den Trennvorgang.'}</p>`;if(state.selected==='sieben')c+='<button class="primary wide" id="shake">Sieb schütteln</button>';else if(state.selected==='dekantieren')c+=`<label>Becherglas kippen<input id="tilt" type="range" min="0" max="100" value="${Math.round(state.p*100)}"></label>`;else c+=`<button class="primary wide" id="toggle">${state.on?'⏸ Versuch pausieren':state.selected==='chromatographie'?'▶ Papier eintauchen':'▶ Erhitzen starten'}</button>`;if(state.selected==='destillation')c+=`<label>Heizleistung · Ziel ${Math.round(20+state.power*1.1)} °C<input id="power" type="range" min="0" max="100" value="${state.power}"></label><p id="dist-note" class="mini muted">${state.temp>95&&t.boil===78?'Zu heiß: Senke die Heizleistung für ein ethanolreiches Destillat.':state.temp<(t.boil||100)-2?'Die Flüssigkeit wird erwärmt.':'Der Dampf kühlt im inneren Rohr ab und wird flüssig.'}</p><p class="mini muted">Vereinfachtes Modell: Ethanol und Wasser werden nicht vollständig rein getrennt.</p>`};$('controls').innerHTML=c;document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>reset(Number(b.dataset.task)));document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{state.selected=b.dataset.method;render()});let start=$('start');if(start)start.onclick=()=>{if(state.selected===t.correct){state.phase='run';render()}else{$('feedback').textContent=t.wrong[state.selected]||'Dieses Verfahren passt nicht zum Ziel.';$('feedback').className='note error'}};let next=$('next');if(next)next.onclick=()=>reset(state.idx<5?state.idx+1:0);let shake=$('shake');if(shake)shake.onclick=()=>{state.p=Math.min(1,state.p+.12);state.p>=1?complete():render()};let tilt=$('tilt');if(tilt)tilt.oninput=e=>{state.p=Number(e.target.value)/100;if(state.p>=1)complete();else{$('svg').innerHTML=svg(state.selected,state.p,state.on,state.temp);$('progress').style.width=state.p*100+'%';$('progress-num').textContent=Math.round(state.p*100)+' %'}};let toggle=$('toggle');if(toggle)toggle.onclick=()=>{state.on=!state.on;render()};let power=$('power');if(power)power.oninput=e=>{state.power=Number(e.target.value);power.parentElement.firstChild.textContent='Heizleistung · Ziel '+Math.round(20+state.power*1.1)+' °C'};$('feedback').textContent='';$('feedback').className='';};const sketch=$('sketch');let activeStroke=null;sketch.addEventListener('pointerdown',event=>{if(sketch.hasAttribute('hidden'))return;event.preventDefault();activeStroke=[sketchPoint(event)];state.sketch.push(activeStroke);sketch.setPointerCapture(event.pointerId);renderSketch()});sketch.addEventListener('pointermove',event=>{if(!activeStroke)return;event.preventDefault();const point=sketchPoint(event),last=activeStroke[activeStroke.length-1];if(Math.hypot(point[0]-last[0],point[1]-last[1])>2){activeStroke.push(point);renderSketch()}});function finishStroke(){if(!activeStroke)return;if(activeStroke.length<2)state.sketch.pop();activeStroke=null;renderSketch()}sketch.addEventListener('pointerup',finishStroke);sketch.addEventListener('pointercancel',finishStroke);$('clear-sketch').onclick=()=>{state.sketch=[];state.showSolution=false;render()};$('check-sketch').onclick=()=>{state.showSolution=true;render()};$('check-reason').onclick=checkReasons;$('show-reason').onclick=()=>{$('reason-solution').hidden=false};$('reset').onclick=()=>reset(state.idx);$('hint').onclick=()=>{state.hint=!state.hint;render()};$('theme').onclick=()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;try{localStorage.setItem('stofftrennung-theme',x)}catch(e){}theme()};function theme(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀ Hellmodus':'☾ Dunkelmodus'}theme();setInterval(()=>{if(state.phase!=='run'||!state.on)return;if(state.selected==='destillation'){state.temp+=(20+state.power*1.1-state.temp)*.08;let b=task().boil||100;if(state.temp>=b-2&&!(b<100&&state.temp>95))state.p=Math.min(1,state.p+.012)}else state.p=Math.min(1,state.p+.012);if(state.p>=1)complete();else{$('svg').innerHTML=svg(state.selected,state.p,state.on,state.temp);$('progress').style.width=state.p*100+'%';$('progress-num').textContent=Math.round(state.p*100)+' %';let note=document.querySelector('#dist-note');if(note)note.textContent=state.temp>95&&task().boil===78?'Zu heiß: Senke die Heizleistung für ein ethanolreiches Destillat.':state.temp<(task().boil||100)-2?'Die Flüssigkeit wird erwärmt.':'Der Dampf kühlt im inneren Rohr ab und wird flüssig.'}},50);render()})();
+</script><script>(() => {
+  const cases = [{"id": "recycling", "title": "Sechs Stoffe im Sammelgefäß", "mix": "Kies, Sand, Salz, Wasser, Öl und Ethanol", "kind": "Heterogen: Feststoffe und eine Ölschicht. Salz und Ethanol sind in der wässrigen Phase gelöst.", "goal": "Gewinne Kies, Öl und Sand einzeln. Reichere danach Ethanol an und gewinne auch Wasser und Salz zurück.", "stages": [["sieben", "Kies abtrennen", "Kies bleibt auf dem Sieb.", "Sand, Öl und wässrige Lösung"], ["filtrieren", "Sand abtrennen", "Sand bleibt im Filter; beide Flüssigkeitsphasen gelangen hindurch.", "Öl und wässrige Lösung"], ["scheidetrichter", "Öl von der wässrigen Phase trennen", "Öl bleibt als obere Schicht zurück.", "Wasser, Ethanol und gelöstes Salz"], ["destillation", "Ethanol anreichern", "Fange die erste, ethanolreiche Fraktion auf. Sie enthält auch Wasser.", "Wasser und Salz, mit möglichen Resten Ethanol"], ["destillation", "Wasser zurückgewinnen", "Fange die spätere, wasserreiche Fraktion getrennt auf. Kochsalz bleibt zurück.", "Salz im Rückstand"]]}, {"id": "eisensalz", "title": "Werkstattprobe", "mix": "Eisenspäne, Sand und Kochsalz", "kind": "Heterogenes Gemenge aus drei festen Stoffen.", "goal": "Gewinne alle drei Feststoffe getrennt zurück.", "stages": [["magnet", "Eisen trocken abtrennen", "Eisenspäne werden vom Magneten angezogen.", "Sand und Salz"], ["loesen", "Kochsalz in Wasser lösen", "Salz löst sich; Sand bleibt ungelöst.", "Sand in Salzlösung"], ["filtrieren", "Ungelösten Sand entfernen", "Der Sand bleibt im Filter.", "Salzlösung"], ["verdampfen", "Kochsalz zurückgewinnen", "Das Wasser verdampft. Kochsalz bleibt fest zurück.", "Kochsalz"]]}, {"id": "hafen", "title": "Probe aus dem Modellhafen", "mix": "Kies, Sand, Pflanzenöl und Wasser", "kind": "Heterogen: ein Gemenge aus Feststoffen und zwei getrennte Flüssigkeitsphasen.", "goal": "Gewinne alle vier Bestandteile und behalte das Wasser als Flüssigkeit.", "stages": [["sieben", "Kies abtrennen", "Kies bleibt im Sieb hängen.", "Sand, Öl und Wasser"], ["filtrieren", "Sand abtrennen", "Sand bleibt im Filter; beide Flüssigkeitsphasen gelangen hindurch.", "Öl und Wasser"], ["scheidetrichter", "Flüssigkeiten trennen", "Wasser läuft unten ab. Schließe den Hahn, sobald die Grenzfläche ihn erreicht.", "Pflanzenöl und Wasser in getrennten Gefäßen"]]}];
+  const methods = [["sieben", "Sieben"], ["dekantieren", "Dekantieren"], ["verdampfen", "Eindampfen"], ["destillation", "Destillieren"], ["chromatographie", "Chromatografie"], ["magnet", "Magnetscheiden"], ["filtrieren", "Filtrieren"], ["scheidetrichter", "Scheidetrichter einsetzen"], ["loesen", "In Wasser lösen"]];
+  const $ = id => document.getElementById(id);
+  const select = $('chain-pick');
+  const controls = $('chain-methods');
+  let experiment;
+  let path;
+  for (const [index, item] of cases.entries()) select.add(new Option(item.title, index));
+  function showMixture(text) {
+    const beaker = $('chain-beaker');
+    $('chain-mixture').textContent = text;
+    beaker.toggleAttribute('data-water', /wasser|lösung/i.test(text));
+    beaker.toggleAttribute('data-oil', /öl/i.test(text) && !/getrennten gefäßen/i.test(text));
+    beaker.toggleAttribute('data-sand', /sand/i.test(text));
+    beaker.toggleAttribute('data-kies', /kies/i.test(text));
+  }
+  function reset() {
+    experiment = cases[Number(select.value)];
+    path = [];
+    $('chain-title').textContent = experiment.title;
+    showMixture(experiment.mix);
+    $('chain-kind').textContent = experiment.kind;
+    $('chain-goal').textContent = experiment.goal;
+    $('chain-step').textContent = 'Wähle ein Verfahren, um die Trennung zu beginnen.';
+    $('chain-log').replaceChildren();
+    $('chain-rest').textContent = 'Ausgangsgemisch: ' + experiment.mix;
+    $('chain-feedback').textContent = '';
+    $('chain-xp').replaceChildren();
+    controls.hidden = false;
+  }
+  for (const [id, label] of methods) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      const stage = experiment.stages[path.length];
+      if (!stage) return;
+      if (id !== stage[0]) {
+        $('chain-feedback').textContent = 'Das passt an dieser Stelle noch nicht. Dein nächstes Ziel: ' + stage[1] + '.';
+        return;
+      }
+      path.push(id);
+      const li = document.createElement('li');
+      li.textContent = label + ' – ' + stage[2];
+      $('chain-log').append(li);
+      $('chain-feedback').textContent = stage[2];
+      showMixture(stage[3]);
+      $('chain-rest').textContent = 'Stand der Trennung: ' + stage[3];
+      $('chain-step').textContent = 'Trennschritte: ' + path.length + ' von ' + experiment.stages.length;
+      if (path.length === experiment.stages.length) {
+        controls.hidden = true;
+        offerSimulationXp('kette-' + experiment.id, path, $('chain-xp'));
+      }
+    });
+    controls.append(button, ' ');
+  }
+  select.addEventListener('change', reset);
+  $('chain-reset').addEventListener('click', reset);
+  reset();
+})();
 </script></body></html>
