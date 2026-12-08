@@ -19,7 +19,7 @@
 <p id="chain-step"></p><div id="chain-loading"></div>
 <canvas id="chain-device" width="620" height="330" role="img" aria-label="Arbeitsbecher und Versuchsgeräte mit sichtbaren Proben"></canvas>
 <p id="chain-mixture"></p><div id="chain-methods"></div>
-<div id="chain-apparatus" hidden><h3 id="chain-device-title"></h3><p id="chain-observation"></p><div id="chain-actions"></div></div>
+<div id="chain-apparatus" hidden><h3 id="chain-device-title"></h3><p id="chain-observation"></p><p id="chain-fraction-window" class="note" hidden></p><div id="chain-actions"></div></div>
 <p id="chain-feedback" role="status"></p><div id="chain-xp"></div>
 </div><div><h3>Gefäßregal</h3><p id="chain-rest"></p><div id="chain-samples"></div>
 <h3>Laborprotokoll</h3><ol id="chain-log"></ol>
@@ -454,6 +454,8 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
     }
     draw();
   }
+  const heatingTickMs = 325;
+  const receiverWindowTicks = Math.ceil(8000 / heatingTickMs);
   function heat() {
     const a=op;
     if (!wet(a.feed)) { feedback('In diesem Gefäß ist im Modell keine Wasser- oder Ethanolphase mehr zum Verdampfen.'); return; }
@@ -464,6 +466,12 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
     renderActions();
     timer=setInterval(()=>{
       a.progress+=1;
+      if (a.receiverWait > 0) {
+        a.receiverWait--;
+        if (!a.receiverWait) feedback('Die wasserreiche Fraktion beginnt jetzt zu tropfen.');
+        draw();
+        return;
+      }
       if(a.progress>=3){
         const carrier=a.id==='destillation'&&a.cool?a.out:a.lost;
         const alcohol=amount(a.feed,'ethanol');
@@ -471,6 +479,11 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
           const n=Math.min(alcohol,4);
           move(a.feed,carrier,'ethanol',n);
           move(a.feed,carrier,'wasser',Math.min(amount(a.feed,'wasser'),n*.27));
+          if (a.id === 'destillation' && a.cool && amount(a.feed,'ethanol') <= .04 &&
+              amount(a.feed,'wasser') > .04 && amount(a.out,'ethanol') > .15) {
+            a.receiverWait = receiverWindowTicks;
+            feedback('Die ethanolreiche Fraktion ist aufgefangen. Du hast jetzt etwa acht Sekunden für den Gefäßwechsel.');
+          }
         } else move(a.feed,carrier,'wasser',Math.min(amount(a.feed,'wasser'),5));
       }
       if(wet(a.feed)<.04) {
@@ -481,7 +494,7 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
         renderActions();
       }
       draw();
-    },325);
+    },heatingTickMs);
   }
   function renderActions() {
     const a=op;
@@ -572,6 +585,7 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
         if(total(a.out)<=.15){feedback('Das Auffanggefäß ist noch leer.');return;}
         store('Destillat',a.out);
         a.out=make();
+        a.receiverWait=0;
         feedback('Die aufgefangene Fraktion steht im Gefäßregal. Ein leeres Gefäß steht unter dem Kühler.');
         draw();renderActions();
       });
@@ -705,6 +719,13 @@ function render(){const t=task(),method=METHODS.find(m=>m.id===state.selected),c
       glass(414,211,79,64,out,'Vorlage',.6);
       if(a.hot)for(let i=0;i<6;i++)dot(201+i*10,217-(i*11+a.progress*6)%33,2.5,'#e6f4f2');
       label('Rundkolben',224,302);label('Kühler',354,86);
+    }
+    const windowNote = $('chain-fraction-window');
+    const waiting = a.id === 'destillation' && a.receiverWait > 0;
+    windowNote.hidden = !waiting;
+    if (waiting) {
+      const seconds = Math.ceil(a.receiverWait * heatingTickMs / 1000);
+      windowNote.textContent = 'Gefäßwechsel: noch ' + Math.min(8, seconds) + ' s bis zur wasserreichen Fraktion.';
     }
     const fractions = a.id==='destillation' && wet(out)>0 ?
       ' · Modell: '+Math.round(amount(out,'ethanol')/wet(out)*100)+' % Ethanol in der aufgefangenen Wasser-Ethanol-Fraktion' : '';
