@@ -7,12 +7,32 @@
   <title>Luft und Verbrennung · Chemie Klasse 8</title>
   <link rel="stylesheet" href="klasse8-lernhefte.css">
   <script src="klasse8-lernhefte.js" defer></script>
+  <style>
+    #theme::before { content: "☾ "; }
+    [data-theme="dark"] #theme::before { content: "☀ "; }
+    .air-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 24rem; margin-block: 1rem; }
+    .air-grid span { aspect-ratio: 1.65; border-radius: 2px; background: var(--gas-color); }
+    .air-grid span[data-muted] { opacity: .20; }
+    [data-gas="n"] { --gas-color: #4769a8; }
+    [data-gas="o"] { --gas-color: #c54b32; }
+    [data-gas="rest"] { --gas-color: #087c68; }
+    .gas-key { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .gas-key button::before { content: ""; display: inline-block; vertical-align: middle; width: .8em; height: .8em; background: var(--gas-color); border: 1px solid currentColor; margin-right: .4em; }
+    .gas-key [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+    .fire-controls, .match-row { display: grid; gap: .65rem; }
+    .fire-controls input { accent-color: #c54b32; }
+    .match-row { grid-template-columns: minmax(0, 1fr) minmax(10rem, 1fr); align-items: center; margin-block: .7rem; }
+    .match-row select { width: 100%; }
+    .fire-result, .match-result { display: block; margin-top: .75rem; }
+    .practice-xp { margin-bottom: 1rem; }
+    @media (max-width: 540px) { .match-row { grid-template-columns: 1fr; gap: .25rem; } }
+  </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <nav class="top" aria-label="Seitennavigation"><a href="Lernlandkarte_Klasse_8.html#luft">← Lernlandkarte</a><button type="button" id="theme" aria-pressed="false">Dunkelmodus</button></nav>
-      <span class="label">Klasse 8 · 3.2 · Erste Fassung</span>
+      <span class="label">Klasse 8 · 3.2</span>
       <h1>Luft und Verbrennung</h1>
       <p>Erkunde das Gasgemisch Luft, das Verbrennungsdreieck und die Stoffnachweise.</p>
     </div>
@@ -22,20 +42,56 @@
     <section class="unit" id="luft" aria-labelledby="title-luft">
       <h2 id="title-luft">Luft als Gasgemisch</h2><p><strong>Vergleiche die Volumenanteile der Bestandteile trockener Luft.</strong></p><p>Trockene Luft besteht zu etwa 78 % aus Stickstoff (N₂), zu 21 % aus Sauerstoff (O₂) und zu etwa 1 % aus anderen Gasen, darunter vor allem das Edelgas Argon (Ar) und ein kleiner Anteil Kohlenstoffdioxid (CO₂). In O₂ gibt die tiefgestellte 2 die Anzahl der Sauerstoffatome in einem Molekül an.</p>
       <table class="data-table"><caption>Volumenanteile in trockener Luft (gerundet)</caption><thead><tr><th scope="col">Bestandteil</th><th scope="col">Formel</th><th scope="col">Anteil</th></tr></thead><tbody><tr><th scope="row">Stickstoff</th><td>N₂</td><td>78 %</td></tr><tr><th scope="row">Sauerstoff</th><td>O₂</td><td>21 %</td></tr><tr><th scope="row">Übrige Gase</th><td>u. a. Ar, CO₂</td><td>1 %</td></tr></tbody></table>
-      <div class="block"><label for="task-luft"><strong>Aufgabe.</strong> Erkläre, inwiefern Luft ein homogenes Stoffgemisch ist.</label><textarea id="task-luft" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Die Gase sind gleichmäßig verteilt und bilden zusammen eine Phase.</p></details></div>
+      <div class="model" id="air-model">
+        <h3>100 Felder für trockene Luft</h3>
+        <p>Jedes Feld steht für einen von 100 gleich großen Volumenanteilen. Wähle ein Gas, um seinen Anteil hervorzuheben.</p>
+        <div class="air-grid" aria-hidden="true"><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="n"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="o"></span><span data-gas="rest"></span></div>
+        <div class="gas-key" aria-label="Bestandteile hervorheben">
+          <button type="button" data-gas="n" aria-pressed="false">Stickstoff</button>
+          <button type="button" data-gas="o" aria-pressed="false">Sauerstoff</button>
+          <button type="button" data-gas="rest" aria-pressed="false">Übrige Gase</button>
+        </div>
+        <output class="fire-result" id="air-result" aria-live="polite">Alle 100 Volumenanteile sind sichtbar.</output>
+      </div>
+      <div class="block"><label for="task-luft"><strong>Erkläre</strong>, warum Luft ein homogenes Stoffgemisch ist.</label><textarea id="task-luft" rows="3" placeholder="Deine Antwort"></textarea><button type="button" class="free-check" data-field="luft">Auf gleichmäßige Verteilung und Gasphase prüfen</button><output class="fire-result" aria-live="polite"></output><details><summary>Musterlösung ansehen</summary><p>Die Gase sind gleichmäßig verteilt und bilden zusammen eine Phase.</p></details></div>
     </section>
     <section class="unit" id="verbrennung" aria-labelledby="title-verbrennung">
       <h2 id="title-verbrennung">Verbrennung und Oxidation</h2><p><strong>Erkläre das Erlöschen einer Flamme mit dem Verbrennungsdreieck.</strong></p><p>Für eine Verbrennung braucht es einen brennbaren Stoff, Sauerstoff und das Erreichen der Zündtemperatur. Eine Reaktion mit Sauerstoff heißt in diesem Themenbereich Oxidation. Beispiel: Kohlenstoff + Sauerstoff → Kohlenstoffdioxid, wenn der Kohlenstoff vollständig verbrennt.</p>
-      <div class="model"><h3>Verbrennungsdreieck</h3><ul><li>Brennbarer Stoff</li><li>Sauerstoff</li><li>Zündtemperatur erreicht</li></ul><details><summary>Was passiert, wenn eine Bedingung fehlt?</summary><p>Die Verbrennung kann unter diesen Bedingungen nicht einsetzen oder weiterlaufen. Beim Abkühlen muss dafür die Temperatur im Reaktionsbereich ausreichend sinken.</p></details></div>
-      <div class="block"><label for="task-verbrennung"><strong>Aufgabe.</strong> Eine Kerze brennt in einem gedachten geschlossenen Gefäß. Erkläre, warum sie nach einiger Zeit erlischt.</label><textarea id="task-verbrennung" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Die Verbrennung verbraucht Sauerstoff. Sinkt dessen Anteil ausreichend weit, erlischt die Flamme.</p></details></div>
+      <div class="model" id="fire-model">
+        <h3>Das Verbrennungsdreieck im Modell</h3>
+        <p><strong>Untersuche</strong>, was passiert, wenn du jeweils eine der drei Bedingungen ausschaltest. Stelle sie vor dem nächsten Versuch wieder her.</p>
+        <div class="fire-controls">
+          <label><input type="checkbox" value="fuel" checked> Brennbarer Stoff ist vorhanden</label>
+          <label><input type="checkbox" value="oxygen" checked> Genug Sauerstoff ist vorhanden</label>
+          <label><input type="checkbox" value="heat" checked> Die Zündtemperatur ist erreicht</label>
+        </div>
+        <output class="fire-result" id="fire-result" aria-live="polite">Alle drei Bedingungen sind erfüllt. Die Verbrennung kann stattfinden.</output>
+      </div>
+      <div class="model">
+        <h3>Ein Reaktionsschema lesen</h3>
+        <p class="equation">Kohlenstoff + Sauerstoff → Kohlenstoffdioxid</p>
+        <p class="equation">C + O₂ → CO₂</p>
+        <p>Kohlenstoff und Sauerstoff sind die Edukte. Bei vollständiger Verbrennung entsteht als Produkt Kohlenstoffdioxid.</p>
+      </div>
+      <div class="block"><label for="task-verbrennung">Eine Kerze brennt in einem gedachten geschlossenen Gefäß. <strong>Erkläre</strong>, warum sie nach einiger Zeit erlischt.</label><textarea id="task-verbrennung" rows="3" placeholder="Deine Antwort"></textarea><button type="button" class="free-check" data-field="verbrennung">Auf Sauerstoffverbrauch und sinkender Sauerstoffanteil prüfen</button><output class="fire-result" aria-live="polite"></output><details><summary>Musterlösung ansehen</summary><p>Die Verbrennung verbraucht Sauerstoff. Sinkt dessen Anteil ausreichend weit, erlischt die Flamme.</p></details></div>
     </section>
     <section class="unit" id="nachweise" aria-labelledby="title-nachweise">
       <h2 id="title-nachweise">Stoffe nachweisen</h2><p><strong>Ordne die Beobachtungen den passenden Nachweisen zu.</strong></p><p>Ein Glimmspan flammt bei einem positiven Sauerstoffnachweis wieder auf. Kalkwasser trübt sich bei einem positiven Kohlenstoffdioxidnachweis. Ein kurzes Geräusch ist die positive Beobachtung bei der Knallgasprobe auf Wasserstoff. Watesmo-Papier zeigt Wasser durch einen Farbumschlag von hellblau nach dunkelblau an.</p>
-      
-      <div class="block"><label for="task-nachweise"><strong>Aufgabe.</strong> Formuliere Beobachtung und Auswertung für die Kalkwasserprobe getrennt.</label><textarea id="task-nachweise" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>Beobachtung: Das Kalkwasser wird milchig-trüb. Auswertung: Die Probe weist auf Kohlenstoffdioxid hin.</p></details></div>
+      <form class="model" id="match-model">
+        <h3>Vier Beobachtungen aus dem Labor</h3>
+        <p><strong>Ordne</strong> jeder Beobachtung den Stoff zu, den die Probe nachweist.</p>
+        <div class="match-row"><label for="test-0">Das Kalkwasser wird milchig-trüb.</label><select required id="test-0" data-expected="co2" aria-describedby="test-result-0"><option value="">Stoff auswählen</option><option value="oxygen">Sauerstoff (O₂)</option><option value="co2">Kohlenstoffdioxid (CO₂)</option><option value="hydrogen">Wasserstoff (H₂)</option><option value="water">Wasser (H₂O)</option></select><output id="test-result-0" aria-live="polite"></output></div>
+        <div class="match-row"><label for="test-1">Watesmo-Papier verfärbt sich von hellblau zu dunkelblau.</label><select required id="test-1" data-expected="water" aria-describedby="test-result-1"><option value="">Stoff auswählen</option><option value="oxygen">Sauerstoff (O₂)</option><option value="co2">Kohlenstoffdioxid (CO₂)</option><option value="hydrogen">Wasserstoff (H₂)</option><option value="water">Wasser (H₂O)</option></select><output id="test-result-1" aria-live="polite"></output></div>
+        <div class="match-row"><label for="test-2">Der Glimmspan flammt wieder auf.</label><select required id="test-2" data-expected="oxygen" aria-describedby="test-result-2"><option value="">Stoff auswählen</option><option value="oxygen">Sauerstoff (O₂)</option><option value="co2">Kohlenstoffdioxid (CO₂)</option><option value="hydrogen">Wasserstoff (H₂)</option><option value="water">Wasser (H₂O)</option></select><output id="test-result-2" aria-live="polite"></output></div>
+        <div class="match-row"><label for="test-3">Bei der Knallgasprobe ist ein kurzes Plopp zu hören.</label><select required id="test-3" data-expected="hydrogen" aria-describedby="test-result-3"><option value="">Stoff auswählen</option><option value="oxygen">Sauerstoff (O₂)</option><option value="co2">Kohlenstoffdioxid (CO₂)</option><option value="hydrogen">Wasserstoff (H₂)</option><option value="water">Wasser (H₂O)</option></select><output id="test-result-3" aria-live="polite"></output></div>
+        <button type="submit">Zuordnungen prüfen</button>
+        <output class="match-result" aria-live="polite"></output>
+      </form>
+      <div class="block"><label for="task-nachweise"><strong>Formuliere</strong> Beobachtung und Auswertung für die Kalkwasserprobe getrennt.</label><textarea id="task-nachweise" rows="3" placeholder="Deine Antwort"></textarea><button type="button" class="free-check" data-field="nachweise">Auf Trübung und Kohlenstoffdioxid als Schlussfolgerung prüfen</button><output class="fire-result" aria-live="polite"></output><details><summary>Musterlösung ansehen</summary><p>Beobachtung: Das Kalkwasser wird milchig-trüb. Auswertung: Die Probe weist auf Kohlenstoffdioxid hin.</p></details></div>
     </section>
     <section class="quiz" id="lerncheck" aria-labelledby="check-title">
       <h2 id="check-title">Lerncheck</h2>
+      <p class="practice-xp">Übungs-XP <output id="practice-xp" aria-live="polite">0</output> / 45 · Auf diesem Gerät, im Shop nicht einlösbar</p>
       <form>
         <fieldset data-answer="0"><legend>Welches Gas macht rund ein Fünftel der trockenen Luft aus?</legend>
           <label><input type="radio" name="check-0" value="0" required> Sauerstoff</label>
@@ -55,11 +111,139 @@
           <label><input type="radio" name="check-2" value="2" required> Watesmo-Papier färbt sich dunkelblau</label>
           <output aria-live="polite" data-explanation="Das Wiederaufflammen des Glimmspans ist der positive Befund."></output>
         </fieldset>
+        <fieldset data-answer="1"><legend>Eine Flamme erlischt in einem geschlossenen Gefäß. Welche Aussage passt zum Modell?</legend>
+          <label><input type="radio" name="check-3" value="0" required> Der gesamte Sauerstoff muss aufgebraucht sein.</label>
+          <label><input type="radio" name="check-3" value="1" required> Der Sauerstoffanteil kann zum Weiterbrennen zu niedrig werden.</label>
+          <label><input type="radio" name="check-3" value="2" required> Stickstoff ersetzt den Brennstoff.</label>
+          <output aria-live="polite" data-explanation="Die Flamme kann schon bei einem zu niedrigen Sauerstoffanteil erlöschen."></output>
+        </fieldset>
+        <fieldset data-answer="2"><legend>Wofür steht die tiefgestellte 2 in CO₂?</legend>
+          <label><input type="radio" name="check-4" value="0" required> Für zwei Kohlenstoffatome.</label>
+          <label><input type="radio" name="check-4" value="1" required> Für zwei Moleküle Kohlenstoffdioxid.</label>
+          <label><input type="radio" name="check-4" value="2" required> Für zwei Sauerstoffatome pro Molekül.</label>
+          <output aria-live="polite" data-explanation="Ein CO₂-Molekül enthält ein Kohlenstoffatom und zwei Sauerstoffatome."></output>
+        </fieldset>
+        <fieldset data-answer="0"><legend>Welche Zuordnung von Beobachtung und Auswertung ist richtig?</legend>
+          <label><input type="radio" name="check-5" value="0" required> Kalkwasser wird trüb. Die Probe weist auf Kohlenstoffdioxid hin.</label>
+          <label><input type="radio" name="check-5" value="1" required> Der Glimmspan flammt auf. Die Probe weist auf Wasserstoff hin.</label>
+          <label><input type="radio" name="check-5" value="2" required> Watesmo-Papier wird dunkelblau. Die Probe weist auf Sauerstoff hin.</label>
+          <output aria-live="polite" data-explanation="Die Trübung von Kalkwasser ist der positive Befund beim Kohlenstoffdioxidnachweis."></output>
+        </fieldset>
         <button type="submit">Antworten prüfen</button><output class="score" aria-live="polite"></output>
       </form>
     </section>
     <nav class="end" aria-label="Weiterlernen"><a href="Lernlandkarte_Klasse_8.html#luft">← Zur Lernlandkarte</a><a href="Reaktionen_der_Metalle_Klasse_8.html">Reaktionen der Metalle →</a></nav>
   </main>
-  <footer class="wrap sheet">Die Antworten in den Textfeldern werden auf dieser Seite nicht gespeichert.</footer>
+  <footer class="wrap sheet">Die Freitextprüfung sucht nach Hinweisen auf Fachideen. Vergleiche deine vollständige Erklärung mit der Musterlösung. Die Seite speichert deine Texte nicht.</footer>
+  <script>
+    (() => {
+      const air = document.querySelector("#air-model");
+      const gasButtons = [...air.querySelectorAll("button[data-gas]")];
+      const gasFields = air.querySelectorAll(".air-grid span");
+      const gasDescriptions = {
+        n: "78 von 100 Volumenanteilen sind Stickstoff.",
+        o: "21 von 100 Volumenanteilen sind Sauerstoff.",
+        rest: "Etwa 1 von 100 Volumenanteilen entfällt auf andere Gase, vor allem Argon."
+      };
+      for (const button of gasButtons) {
+        button.addEventListener("click", () => {
+          const selected = button.getAttribute("aria-pressed") === "false" ? button.dataset.gas : "";
+          for (const option of gasButtons) {
+            option.setAttribute("aria-pressed", String(option.dataset.gas === selected));
+          }
+          for (const field of gasFields) {
+            field.toggleAttribute("data-muted", selected !== "" && field.dataset.gas !== selected);
+          }
+          air.querySelector("output").textContent = gasDescriptions[selected] || "Alle 100 Volumenanteile sind sichtbar.";
+        });
+      }
+
+      const fire = document.querySelector("#fire-model");
+      const conditions = {
+        fuel: "Ein brennbarer Stoff fehlt.",
+        oxygen: "Es ist zu wenig Sauerstoff vorhanden.",
+        heat: "Die Zündtemperatur ist im Modell nicht erreicht."
+      };
+      fire.addEventListener("change", () => {
+        const missing = [...fire.querySelectorAll("input:not(:checked)")].map(input => conditions[input.value]);
+        fire.querySelector("output").textContent = missing.length
+          ? "Die Verbrennung findet nicht statt. " + missing.join(" ")
+          : "Alle drei Bedingungen sind erfüllt. Die Verbrennung kann stattfinden.";
+      });
+
+      const match = document.querySelector("#match-model");
+      match.addEventListener("submit", event => {
+        event.preventDefault();
+        let correct = 0;
+        for (const row of match.querySelectorAll(".match-row")) {
+          const select = row.querySelector("select");
+          const right = select.value === select.dataset.expected;
+          row.querySelector("output").textContent = right ? "Richtig." : "Prüfe diese Zuordnung noch einmal.";
+          correct += Number(right);
+        }
+        match.querySelector(".match-result").textContent = correct + " von 4 Zuordnungen richtig.";
+      });
+      match.addEventListener("change", event => {
+        event.target.closest(".match-row").querySelector("output").textContent = "";
+        match.querySelector(".match-result").textContent = "";
+      });
+
+      const criteria = {
+        luft: [
+          [/gleichm[aä](?:ß|ss)ig|einheitlich|überall gleich/, "gleichmäßige Verteilung der Bestandteile"],
+          [/gas[e]|gasförmig|phase/, "eine gemeinsame Gasphase"]
+        ],
+        verbrennung: [
+          [/sauerstoff.{0,60}(?:verbrauch|reagiert|nimmt ab)|(?:verbrauch|reagiert).{0,55}sauerstoff/, "Sauerstoffverbrauch bei der Verbrennung"],
+          [/zu wenig|zu niedrig|nicht mehr genug|zu gering|unterschreit|mangel/, "zu geringer Sauerstoffanteil zum Weiterbrennen"]
+        ],
+        nachweise: [
+          [/trüb|milchig/, "sichtbare Trübung des Kalkwassers"],
+          [/kohlenstoffdioxid|kohlendioxid|co2|co₂/, "Kohlenstoffdioxid als Auswertung"]
+        ]
+      };
+      for (const button of document.querySelectorAll(".free-check")) {
+        const name = button.dataset.field;
+        const field = document.querySelector("#task-" + name);
+        const result = button.nextElementSibling;
+        field.addEventListener("input", () => { result.textContent = ""; });
+        button.addEventListener("click", () => {
+          const answer = field.value.trim().toLowerCase();
+          if (!answer) {
+            result.textContent = "Schreibe zuerst deine Antwort.";
+            return;
+          }
+          const missing = criteria[name].filter(([pattern]) => !pattern.test(answer)).map(([, idea]) => idea);
+          result.textContent = missing.length
+            ? "Prüfe, ob deine Antwort diese Fachideen enthält: " + missing.join(", ") + "."
+            : "Beide Fachideen wurden erkannt. Vergleiche deine Erklärung mit der Musterlösung.";
+        });
+      }
+
+      const xpKey = "chemie8-luft-uebungs-xp-v1";
+      const quiz = document.querySelector("#lerncheck form");
+      const questions = [...quiz.querySelectorAll("fieldset")];
+      const values = [5, 5, 5, 10, 10, 10];
+      const earned = new Set();
+      try {
+        const stored = JSON.parse(localStorage.getItem(xpKey) || "[]");
+        if (Array.isArray(stored)) {
+          stored.filter(index => Number.isInteger(index) && index >= 0 && index < values.length)
+            .forEach(index => earned.add(index));
+        }
+      } catch {}
+      const showXp = () => {
+        document.querySelector("#practice-xp").textContent = [...earned].reduce((sum, index) => sum + values[index], 0);
+      };
+      quiz.addEventListener("submit", () => {
+        questions.forEach((question, index) => {
+          if (question.querySelector("input:checked")?.value === question.dataset.answer) earned.add(index);
+        });
+        try { localStorage.setItem(xpKey, JSON.stringify([...earned])); } catch {}
+        showXp();
+      });
+      showXp();
+    })();
+  </script>
 </body>
 </html>
