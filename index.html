@@ -59,8 +59,8 @@
 </head>
 <body>
   <header>
-    <div class="shell topbar"><a class="brand" href="./" aria-label="Chemie lernen – Startseite"><span class="brand-mark" aria-hidden="true">⚗</span>Chemie lernen</a><nav aria-label="Hauptnavigation"><a href="?ohne-xp=1#lernlandkarte">Lernlandkarte</a><a href="?ohne-xp=1#klasse-8">Klasse 8</a><a href="?ohne-xp=1#klasse-10">Klasse 10</a><a href="?ohne-xp=1#klasse-11">Klasse 11</a><a href="Hausaufgaben.html">Hausaufgaben</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dunkelmodus einschalten" aria-pressed="false">☾ Dunkelmodus</button></nav></div>
-    <div class="shell hero"><div class="hero-content"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Interaktiv · Klassen 8, 10 und 11</span><h1>Chemie verstehen.<br><span>Schritt für Schritt.</span></h1><p>Entdecke Chemie mit anschaulichen Erklärungen, interaktiven Aufgaben und unmittelbarem Feedback.</p><a class="hero-link" href="#xp-start">Lernlandkarte entdecken <span aria-hidden="true">↗</span></a></div><figure class="hero-art"><img src="assets/chemie-reaktion.jpg" width="408" height="728" alt="Leuchtende chemische Reaktion in einem Labor" fetchpriority="high"></figure></div>
+    <div class="shell topbar"><a class="brand" href="./" aria-label="Chemie lernen – Startseite"><span class="brand-mark" aria-hidden="true">⚗</span>Chemie lernen</a><nav aria-label="Hauptnavigation"><a href="?ohne-xp=1#klasse-8">Klasse 8</a><a href="?ohne-xp=1#klasse-10">Klasse 10</a><a href="?ohne-xp=1#klasse-11">Klasse 11</a><a href="Hausaufgaben.html">Hausaufgaben</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dunkelmodus einschalten" aria-pressed="false">☾ Dunkelmodus</button></nav></div>
+    <div class="shell hero"><div class="hero-content"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Interaktiv · Klassen 8, 10 und 11</span><h1>Chemie verstehen.<br><span>Schritt für Schritt.</span></h1><p>Entdecke Chemie mit anschaulichen Erklärungen, interaktiven Aufgaben und unmittelbarem Feedback.</p><a class="hero-link" href="#xp-start">Lernhefte entdecken <span aria-hidden="true">↗</span></a></div><figure class="hero-art"><img src="assets/chemie-reaktion.jpg" width="408" height="728" alt="Leuchtende chemische Reaktion in einem Labor" fetchpriority="high"></figure></div>
   </header>
   <main class="shell">
     <div class="access-grid" id="xp-start">
@@ -87,7 +87,7 @@
     </section>
     <div id="gastbereich" hidden>
       <p class="guest-return"><a href="./#xp-start">Zum XP-Login</a></p>
-    <section class="learning-map" id="lernlandkarte" aria-labelledby="map-title">
+    <section class="learning-map" id="lernlandkarte" aria-labelledby="map-title" hidden>
       <div class="map-intro"><div><span class="kicker">Dein Überblick</span><h2 id="map-title">Lernlandkarte Chemie</h2></div><p>Alle Themen hängen über Teilchenbau, Bindungen und Elektronen zusammen. Wähle direkt den Wissenstext oder die Aufgaben eines Lernhefts.</p></div>
       <div class="map-hub"><span aria-hidden="true">✦</span>Teilchen · Bindungen · Elektronen</div>
       <div class="map-grid"><article class="map-topic"><a class="map-illustration" href="Alkohole_Klasse_10.html" aria-label="Alkohole-Lernwelt öffnen">R–OH</a><small>Klasse 10 · Alkohole</small><h3><a href="Alkohole_Klasse_10.html">Alkohole</a></h3><p>Acht freigegebene Lernhefte: Struktur, Eigenschaften und Anwendungen.</p><div class="map-actions"><a href="Nomenklatur_Klasse_10.html#wissen">Wissenstext</a><a href="Nomenklatur_Klasse_10.html#aufgaben">Aufgaben</a></div></article>
@@ -129,7 +129,7 @@
     if(new URLSearchParams(location.search).get('ohne-xp')==='1'){
       document.querySelector('#xp-start').hidden=true;
       document.querySelector('#gastbereich').hidden=false;
-      document.querySelector('.hero-link').href='#lernlandkarte';
+      document.querySelector('.hero-link').href='#klasse-8';
     }
     const themeButton=document.getElementById('theme-toggle');
     function showTheme(){const dark=document.documentElement.dataset.theme==='dark';themeButton.textContent=dark?'☀ Hellmodus':'☾ Dunkelmodus';themeButton.setAttribute('aria-label',dark?'Hellmodus einschalten':'Dunkelmodus einschalten');themeButton.setAttribute('aria-pressed',String(dark))}
