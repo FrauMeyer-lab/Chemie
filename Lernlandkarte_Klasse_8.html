@@ -3,67 +3,351 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vom ersten Reaktionsschema bis zum Rechnen mit Stoffmengen. Wähle eine Station und öffne das zugehörige Lernheft.">
-  <title>Lernlandkarte Chemie · Chemie Klasse 8</title>
-  <link rel="stylesheet" href="klasse8-lernhefte.css">
-  <script src="klasse8-lernhefte.js" defer></script>
+  <meta name="description" content="Die interaktive Concept-Map zu chemischen Reaktionen für Klasse 8.">
+  <title>Lernlandkarte Chemie · Klasse 8</title>
+  <style>
+    :root {
+      color-scheme: light; font-family: system-ui, -apple-system, sans-serif;
+      --ink: #143036; --muted: #44646a; --paper: #eff6f5; --board: #fbfdfc;
+      --line: #b6ccca; --edge: #799391; --cross: #346d65; --button: #203d42;
+      --dot: #dce8e7; --violet: #eadff2; --gold: #f9e9c2; --mint: #d9ebdc; --blue: #d8eaf3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    body[data-theme="dark"] {
+      color-scheme: dark; --ink: #e6f4f2; --muted: #aec8c7; --paper: #101e21; --board: #182b2e;
+      --line: #446367; --edge: #729391; --cross: #a4d8c8; --button: #e0f0ef;
+      --dot: #294246; --violet: #473554; --gold: #544420; --mint: #294c3b; --blue: #2b475c;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #087c91; outline-offset: 3px; }
+    .wrap { width: min(1260px, calc(100% - 2rem)); margin: auto; }
+    .top { min-height: 3.6rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .back { font-weight: 650; text-underline-offset: .2em; }
+    button { font: inherit; color: var(--ink); background: var(--board); border: 1px solid var(--line); border-radius: .55rem; padding: .55rem .85rem; cursor: pointer; min-height: 44px; }
+    .hero { border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--muted); font-size: .82rem; font-weight: 740; margin: 1.15rem 0 .45rem; }
+    h1 { font-size: clamp(2.1rem, 6vw, 4.25rem); letter-spacing: -.05em; line-height: 1; margin: 0; }
+    .intro { font-size: 1rem; line-height: 1.6; margin: .85rem 0 1.5rem; color: var(--muted); }
+    .map { margin: 1.1rem 0 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--board); overflow: clip; }
+    .map:fullscreen { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+    .tools { min-height: 3.55rem; padding: .45rem .7rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--line); }
+    .guide { color: var(--muted); align-self: center; margin: 0; font-size: .87rem; }
+    .small { display: none; }
+    .scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+    .board { position: relative; width: 100%; min-width: 930px; max-width: 1260px; aspect-ratio: 1140 / 640; margin: auto; container-type: inline-size; background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 18px 18px; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .node, .relation { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+    .node { z-index: 2; display: grid; place-items: center; min-height: 44px; width: 15%; padding: .35rem; text-align: center; text-wrap: balance; text-decoration: none; line-height: 1.12; color: var(--ink); border: 1px solid var(--line); border-radius: .65rem; background: var(--group, var(--board)); font-size: clamp(.8rem, 1.35cqw, 1rem); font-weight: 650; }
+    .node:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .17em; }
+    .node:target { outline: 3px solid var(--cross); outline-offset: 3px; }
+    .topic { width: 17%; min-height: 54px; font-size: clamp(.86rem, 1.55cqw, 1.13rem); font-weight: 775; border-color: var(--muted); }
+    .root { width: 18%; min-height: 61px; font-size: clamp(1.05rem, 1.8cqw, 1.35rem); font-weight: 780; background: var(--button); color: var(--board); }
+    .edukt { --group: var(--violet); }
+    .luft { --group: var(--gold); }
+    .metall { --group: var(--mint); }
+    .mol { --group: var(--blue); }
+    .relation { z-index: 1; background: var(--board); color: var(--muted); border-radius: .35rem; padding: .1rem .27rem; font-size: clamp(.59rem, 1cqw, .76rem); line-height: 1.15; white-space: nowrap; pointer-events: none; }
+    .cross { border: 1px solid var(--line); color: var(--cross); font-weight: 700; }
+    .directory { margin: 0 0 1.25rem; padding: .75rem 1rem; background: var(--board); border: 1px solid var(--line); border-radius: .75rem; }
+    summary { cursor: pointer; padding: .3rem 0; font-weight: 720; }
+    .directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem 1.3rem; padding-top: .5rem; }
+    .directory-grid ul, .repeat ul { margin: .4rem 0 .45rem; padding-left: 1.15rem; }
+    .directory-grid a, .repeat a { display: inline-block; padding: .2rem 0; text-underline-offset: .16em; }
+    .repeat { margin-bottom: 1.5rem; }
+    .repeat h2 { font-size: 1rem; margin-bottom: .3rem; }
+    @media (max-width: 970px) { .small { display: inline; } }
+    @media (max-width: 470px) { .wide { display: none; } .wrap { width: calc(100% - 1rem); } }
+  </style>
 </head>
 <body>
-  <header>
+  <header class="hero">
     <div class="wrap">
-      <nav class="top" aria-label="Seitennavigation"><a href="./?ohne-xp=1#klasse-8">← Chemie-Startseite</a><button type="button" id="theme" aria-pressed="false">Dunkelmodus</button></nav>
-      <span class="label">Klasse 8</span>
-      <h1>Lernlandkarte Chemie</h1>
-      <p>Vom ersten Reaktionsschema bis zum Rechnen mit Stoffmengen. Wähle eine Station und öffne das zugehörige Lernheft.</p>
+      <nav class="top" aria-label="Seitennavigation">
+        <a class="back" href="https://fraumeyer-lab.github.io/Chemie/?ohne-xp=1#klasse-8">← Chemie-Startseite</a>
+        <button type="button" id="theme" aria-pressed="false">☾ Dunkelmodus</button>
+      </nav>
+      <p class="eyebrow">Chemie · Klasse 8</p>
+      <h1>Lernlandkarte</h1>
+      <p class="intro">Folge den Verbindungen zwischen den Begriffen. Öffne einen Begriff, um direkt zum Lernheft oder Kapitel zu springen.</p>
     </div>
   </header>
   <main class="wrap">
-    <section class="map" aria-labelledby="map-title">
-      <h2 id="map-title">Dein Lernweg</h2>
-      <ol class="route">
-        <li id="edukt">
-          <article class="tile">
-            <a class="tile-head" href="Vom_Edukt_zum_Produkt_Klasse_8.html"><span class="emblem" aria-hidden="true">⚗</span><span><span class="tile-meta">3.1 · Lernheft</span><span class="tile-title">Vom Edukt zum Produkt</span></span><span aria-hidden="true">↗</span></a>
-            <p>Erkenne Stoffumwandlungen und untersuche, was mit Masse und Energie passiert.</p>
-            <details><summary>Kapitel anzeigen</summary><ul><li><a href="Vom_Edukt_zum_Produkt_Klasse_8.html#reaktion">Stoffumwandlung und Wortgleichung</a></li>
-<li><a href="Vom_Edukt_zum_Produkt_Klasse_8.html#masse">Dalton und Massenerhaltung</a></li>
-<li><a href="Vom_Edukt_zum_Produkt_Klasse_8.html#energie">Energie und Katalysatoren</a></li></ul></details>
-          </article>
-        </li>
-        <li id="luft">
-          <article class="tile">
-            <a class="tile-head" href="Luft_und_Verbrennung_Klasse_8.html"><span class="emblem" aria-hidden="true">◌</span><span><span class="tile-meta">3.2 · Lernheft</span><span class="tile-title">Luft und Verbrennung</span></span><span aria-hidden="true">↗</span></a>
-            <p>Erkunde das Gasgemisch Luft, das Verbrennungsdreieck und die Stoffnachweise.</p>
-            <details><summary>Kapitel anzeigen</summary><ul><li><a href="Luft_und_Verbrennung_Klasse_8.html#luft">Luft als Gasgemisch</a></li>
-<li><a href="Luft_und_Verbrennung_Klasse_8.html#verbrennung">Verbrennung und Oxidation</a></li>
-<li><a href="Luft_und_Verbrennung_Klasse_8.html#nachweise">Stoffe nachweisen</a></li></ul></details>
-          </article>
-        </li>
-        <li id="metall">
-          <article class="tile">
-            <a class="tile-head" href="Reaktionen_der_Metalle_Klasse_8.html"><span class="emblem" aria-hidden="true">◆</span><span><span class="tile-meta">3.3 · Erste Fassung</span><span class="tile-title">Reaktionen der Metalle</span></span><span aria-hidden="true">↗</span></a>
-            <p>Vergleiche Metalle, beobachte Oxidation und verfolge den Weg vom Erz zum Kupfer.</p>
-            <details><summary>Kapitel anzeigen</summary><ul><li><a href="Reaktionen_der_Metalle_Klasse_8.html#metalle">Eigenschaften und Einteilung</a></li>
-<li><a href="Reaktionen_der_Metalle_Klasse_8.html#oxidation">Schnelle und langsame Oxidation</a></li>
-<li><a href="Reaktionen_der_Metalle_Klasse_8.html#kupfer">Vom Erz zum Kupfer</a></li></ul></details>
-          </article>
-        </li>
-        <li id="mol">
-          <article class="tile">
-            <a class="tile-head" href="Stoechiometrie_Klasse_8.html"><span class="emblem" aria-hidden="true">∑</span><span><span class="tile-meta">3.4 · Erste Fassung</span><span class="tile-title">Stöchiometrie</span></span><span aria-hidden="true">↗</span></a>
-            <p>Zähle Atome, gleiche Reaktionsgleichungen aus und rechne mit Stoffmengen.</p>
-            <details><summary>Kapitel anzeigen</summary><ul><li><a href="Stoechiometrie_Klasse_8.html#gleichungen">Reaktionsgleichungen ausgleichen</a></li>
-<li><a href="Stoechiometrie_Klasse_8.html#stoffmenge">Stoffmenge, Masse und molares Volumen</a></li>
-<li><a href="Stoechiometrie_Klasse_8.html#verhaeltnis">Konstante Massenverhältnisse</a></li></ul></details>
-          </article>
-        </li>
-      </ol>
+    <section class="map" id="map" aria-label="Concept-Map zu chemischen Reaktionen">
+      <div class="tools">
+        <p class="guide"><span class="wide">Gestrichelte Pfeile verbinden Themen aus verschiedenen Lernheften. </span><span class="small">Wische seitlich für die ganze Karte.</span></p>
+        <button id="fullscreen" type="button" hidden>⛶ Vollbild</button>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Anklickbare Begriffe der Lernlandkarte">
+        <div class="board">
+          <canvas aria-hidden="true"></canvas>
+          <div class="node root" id="center" style="--x:50%;--y:50.78125%">Chemische Reaktionen</div>
+          <a class="node topic edukt" id="edukt" href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html" style="--x:30%;--y:35.625%">Vom Edukt zum Produkt</a>
+          <a class="node edukt" id="word" href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#reaktion" style="--x:10.87719298245614%;--y:35.625%">Stoffumwandlung &amp; Wortgleichung</a>
+          <a class="node edukt" id="energy" href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#energie" style="--x:22.982456140350877%;--y:15.3125%">Energie &amp; Katalysatoren</a>
+          <a class="node edukt" id="mass" href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#masse" style="--x:41.228070175438596%;--y:15.3125%">Dalton &amp; Massenerhaltung</a>
+          <a class="node topic luft" id="luft" href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html" style="--x:69.91228070175438%;--y:35.625%">Luft und Verbrennung</a>
+          <a class="node luft" id="burn" href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#verbrennung" style="--x:58.59649122807017%;--y:15.3125%">Verbrennung &amp; Oxidation</a>
+          <a class="node luft" id="air" href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#luft" style="--x:76.84210526315789%;--y:15.3125%">Luft als Gasgemisch</a>
+          <a class="node luft" id="test" href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#nachweise" style="--x:89.03508771929825%;--y:35.625%">Stoffnachweise</a>
+          <a class="node topic metall" id="metall" href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html" style="--x:30%;--y:65.9375%">Reaktionen der Metalle</a>
+          <a class="node metall" id="oxide" href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#oxidation" style="--x:10.87719298245614%;--y:65.9375%">Schnelle &amp; langsame Oxidation</a>
+          <a class="node metall" id="traits" href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#metalle" style="--x:22.982456140350877%;--y:85%">Eigenschaften der Metalle</a>
+          <a class="node metall" id="copper" href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#kupfer" style="--x:41.228070175438596%;--y:85%">Vom Erz zum Kupfer</a>
+          <a class="node topic mol" id="mol" href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html" style="--x:69.91228070175438%;--y:65.9375%">Stöchiometrie</a>
+          <a class="node mol" id="balance" href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#gleichungen" style="--x:58.59649122807017%;--y:85%">Reaktionsgleichungen ausgleichen</a>
+          <a class="node mol" id="amount" href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#stoffmenge" style="--x:76.84210526315789%;--y:85%">Masse, Stoffmenge &amp; Volumen</a>
+          <a class="node mol" id="ratio" href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#verhaeltnis" style="--x:89.03508771929825%;--y:65.9375%">Konstante Massenverhältnisse</a>
+          <span class="relation" aria-hidden="true" style="--x:20.526315789473685%;--y:29.84375%">mit Worten beschreiben</span>
+          <span class="relation" aria-hidden="true" style="--x:22.982456140350877%;--y:25.9375%">Energieumsatz untersuchen</span>
+          <span class="relation" aria-hidden="true" style="--x:39.21052631578947%;--y:25.9375%">mit Teilchen erklären</span>
+          <span class="relation" aria-hidden="true" style="--x:60.78947368421053%;--y:26.09375%">Bedingungen prüfen</span>
+          <span class="relation" aria-hidden="true" style="--x:77.80701754385964%;--y:25.78125%">Sauerstoff in der Luft</span>
+          <span class="relation" aria-hidden="true" style="--x:79.47368421052632%;--y:29.84375%">Produkte nachweisen</span>
+          <span class="relation" aria-hidden="true" style="--x:20.526315789473685%;--y:59.84375%">Oxidation vergleichen</span>
+          <span class="relation" aria-hidden="true" style="--x:22.63157894736842%;--y:75.78125%">Metalle einteilen</span>
+          <span class="relation" aria-hidden="true" style="--x:39.73684210526316%;--y:76.09375%">Metall gewinnen</span>
+          <span class="relation" aria-hidden="true" style="--x:60.35087719298245%;--y:76.40625%">Reaktion darstellen</span>
+          <span class="relation" aria-hidden="true" style="--x:77.80701754385964%;--y:76.40625%">zwischen Größen umrechnen</span>
+          <span class="relation" aria-hidden="true" style="--x:79.47368421052632%;--y:59.84375%">Massen vergleichen</span>
+          <span class="relation" aria-hidden="true" style="--x:37.19298245614035%;--y:42.96875%">Stoffe verändern sich</span>
+          <span class="relation" aria-hidden="true" style="--x:62.807017543859644%;--y:42.96875%">Verbrennungen untersuchen</span>
+          <span class="relation" aria-hidden="true" style="--x:37.45614035087719%;--y:58.4375%">Metalle reagieren</span>
+          <span class="relation" aria-hidden="true" style="--x:62.719298245614034%;--y:58.4375%">Reaktionen berechnen</span>
+          <span class="relation cross" aria-hidden="true" style="--x:40.78947368421053%;--y:5.625%">Verbrennungen setzen Energie frei</span>
+          <span class="relation cross" aria-hidden="true" style="--x:10.87719298245614%;--y:50.78125%">Oxidationen als Wortgleichung</span>
+          <span class="relation cross" aria-hidden="true" style="--x:49.91228070175438%;--y:94.84375%">Kupfergewinnung als Reaktionsgleichung</span>
+          <span class="relation cross" aria-hidden="true" style="--x:84.82456140350877%;--y:50.78125%">Mengen bei Verbrennungen berechnen</span>
+        </div>
+      </div>
     </section>
-    <section class="foundation" aria-labelledby="foundation-title">
-      <h2 id="foundation-title">Zum Wiederholen</h2>
-      <ul><li><a href="Stoffgemische_Klasse_8.html">Stoffgemische</a></li><li><a href="Stoffgemische_Modelle_Klasse_8.html">Stoffgemische im Modell</a></li><li><a href="Stofftrennung_Klasse_8.html">Das Trennlabor</a></li></ul>
+    <details class="directory">
+      <summary>Alle Lernhefte und Kapitel als Liste</summary>
+      <div class="directory-grid">
+        <div><strong><a href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html">Vom Edukt zum Produkt</a></strong>
+          <ul><li><a href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#reaktion">Stoffumwandlung &amp; Wortgleichung</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#energie">Energie &amp; Katalysatoren</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Vom_Edukt_zum_Produkt_Klasse_8.html#masse">Dalton &amp; Massenerhaltung</a></li></ul>
+        </div>
+        <div><strong><a href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html">Luft und Verbrennung</a></strong>
+          <ul><li><a href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#verbrennung">Verbrennung &amp; Oxidation</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#luft">Luft als Gasgemisch</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Luft_und_Verbrennung_Klasse_8.html#nachweise">Stoffnachweise</a></li></ul>
+        </div>
+        <div><strong><a href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html">Reaktionen der Metalle</a></strong>
+          <ul><li><a href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#oxidation">Schnelle &amp; langsame Oxidation</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#metalle">Eigenschaften der Metalle</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Reaktionen_der_Metalle_Klasse_8.html#kupfer">Vom Erz zum Kupfer</a></li></ul>
+        </div>
+        <div><strong><a href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html">Stöchiometrie</a></strong>
+          <ul><li><a href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#gleichungen">Reaktionsgleichungen ausgleichen</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#stoffmenge">Masse, Stoffmenge &amp; Volumen</a></li><li><a href="https://fraumeyer-lab.github.io/Chemie/Stoechiometrie_Klasse_8.html#verhaeltnis">Konstante Massenverhältnisse</a></li></ul>
+        </div>
+      </div>
+      <p>Verbindungen zwischen den Heften</p>
+      <ul><li>Verbrennungen setzen Energie frei</li><li>Oxidationen als Wortgleichung</li><li>Kupfergewinnung als Reaktionsgleichung</li><li>Mengen bei Verbrennungen berechnen</li></ul>
+    </details>
+    <section class="repeat" aria-labelledby="repeat-heading">
+      <h2 id="repeat-heading">Zum Wiederholen</h2>
+      <ul>
+        <li><a href="https://fraumeyer-lab.github.io/Chemie/Stoffgemische_Klasse_8.html">Stoffgemische</a></li>
+        <li><a href="https://fraumeyer-lab.github.io/Chemie/Stoffgemische_Modelle_Klasse_8.html">Stoffgemische im Modell</a></li>
+        <li><a href="https://fraumeyer-lab.github.io/Chemie/Stofftrennung_Klasse_8.html">Das Trennlabor</a></li>
+      </ul>
     </section>
   </main>
+  <script>
+    "use strict";
+    const map = document.querySelector("#map");
+    const board = map.querySelector(".board");
+    const canvas = board.querySelector("canvas");
+    const context = canvas.getContext("2d");
+    const connections = [
+      {
+        "from": "edukt",
+        "to": "word"
+      },
+      {
+        "from": "edukt",
+        "to": "energy"
+      },
+      {
+        "from": "edukt",
+        "to": "mass"
+      },
+      {
+        "from": "luft",
+        "to": "burn"
+      },
+      {
+        "from": "luft",
+        "to": "air"
+      },
+      {
+        "from": "luft",
+        "to": "test"
+      },
+      {
+        "from": "metall",
+        "to": "oxide"
+      },
+      {
+        "from": "metall",
+        "to": "traits"
+      },
+      {
+        "from": "metall",
+        "to": "copper"
+      },
+      {
+        "from": "mol",
+        "to": "balance"
+      },
+      {
+        "from": "mol",
+        "to": "amount"
+      },
+      {
+        "from": "mol",
+        "to": "ratio"
+      },
+      {
+        "from": "center",
+        "to": "edukt"
+      },
+      {
+        "from": "center",
+        "to": "luft"
+      },
+      {
+        "from": "center",
+        "to": "metall"
+      },
+      {
+        "from": "center",
+        "to": "mol"
+      },
+      {
+        "from": "burn",
+        "to": "energy",
+        "via": [
+          [
+            668,
+            36
+          ],
+          [
+            262,
+            36
+          ]
+        ],
+        "cross": true
+      },
+      {
+        "from": "oxide",
+        "to": "word",
+        "via": [],
+        "cross": true
+      },
+      {
+        "from": "copper",
+        "to": "balance",
+        "via": [
+          [
+            470,
+            607
+          ],
+          [
+            668,
+            607
+          ]
+        ],
+        "cross": true
+      },
+      {
+        "from": "luft",
+        "to": "mol",
+        "via": [
+          [
+            967,
+            291
+          ],
+          [
+            967,
+            360
+          ]
+        ],
+        "cross": true
+      }
+    ];
 
+    function drawConnections() {
+      if (!context) return;
+      const bounds = board.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * ratio);
+      canvas.height = Math.round(bounds.height * ratio);
+      context.scale(ratio, ratio);
+      const palette = getComputedStyle(board);
+      const position = id => {
+        const rect = document.getElementById(id).getBoundingClientRect();
+        return { x: rect.left - bounds.left + rect.width / 2, y: rect.top - bounds.top + rect.height / 2, w: rect.width / 2, h: rect.height / 2 };
+      };
+      const boundary = (box, toward) => {
+        const dx = toward.x - box.x;
+        const dy = toward.y - box.y;
+        const fraction = Math.min(box.w / Math.abs(dx), box.h / Math.abs(dy));
+        return { x: box.x + dx * fraction, y: box.y + dy * fraction };
+      };
+      for (const { from, to, via = [], cross } of connections) {
+        const start = position(from);
+        const end = position(to);
+        const bends = via.map(([x, y]) => ({ x: x * bounds.width / 1140, y: y * bounds.height / 640 }));
+        const points = [boundary(start, bends[0] || end), ...bends, boundary(end, bends.at(-1) || start)];
+        const tip = points.at(-1);
+        const prior = points.at(-2);
+        const angle = Math.atan2(tip.y - prior.y, tip.x - prior.x);
+        const color = palette.getPropertyValue(cross ? "--cross" : "--edge").trim();
+        context.strokeStyle = context.fillStyle = color;
+        context.lineWidth = cross ? 1.7 : 1.3;
+        context.setLineDash(cross ? [5, 4] : []);
+        context.beginPath();
+        context.moveTo(points[0].x, points[0].y);
+        for (const point of points.slice(1)) context.lineTo(point.x, point.y);
+        context.stroke();
+        context.beginPath();
+        context.moveTo(tip.x, tip.y);
+        for (const offset of [-.52, .52]) {
+          context.lineTo(tip.x - 8 * Math.cos(angle + offset), tip.y - 8 * Math.sin(angle + offset));
+        }
+        context.closePath();
+        context.fill();
+      }
+    }
+
+    const themeButton = document.querySelector("#theme");
+    function setTheme(theme) {
+      const dark = theme === "dark";
+      document.body.dataset.theme = dark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.textContent = dark ? "☀ Hellmodus" : "☾ Dunkelmodus";
+      drawConnections();
+    }
+    try { setTheme(localStorage.getItem("chemie-theme")); } catch { setTheme("light"); }
+    themeButton.addEventListener("click", () => {
+      const next = document.body.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(next);
+      try { localStorage.setItem("chemie-theme", next); } catch {}
+    });
+    new ResizeObserver(drawConnections).observe(board);
+
+    const fullscreen = document.querySelector("#fullscreen");
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === map) await document.exitFullscreen();
+        else await map.requestFullscreen();
+      } catch {
+        fullscreen.textContent = "Vollbild nicht verfügbar";
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      fullscreen.textContent = document.fullscreenElement === map ? "Vollbild beenden" : "⛶ Vollbild";
+      drawConnections();
+    });
+  </script>
 </body>
 </html>
