@@ -7,6 +7,17 @@
   <title>Stöchiometrie · Chemie Klasse 8</title>
   <link rel="stylesheet" href="klasse8-lernhefte.css">
   <script src="klasse8-lernhefte.js" defer></script>
+  <style>
+    .practice-level { margin-top: 1.6rem; scroll-margin-top: 1rem; }
+    .practice-task { margin: .65rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+    .practice-task h4 { margin: 0 0 .45rem; }
+    .practice-equation { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; margin-bottom: .65rem; font-weight: 700; }
+    .practice-term { display: inline-flex; align-items: center; gap: .27rem; white-space: nowrap; }
+    .practice-term input { width: 3.25rem; min-height: 44px; padding: .25rem .3rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: .35rem; }
+    .practice-feedback { display: block; min-height: 1.5em; margin: .25rem 0; }
+    .practice-feedback[data-result="correct"] { color: var(--accent); font-weight: 700; }
+    .practice-task details p { margin-bottom: 0; }
+  </style>
 </head>
 <body>
   <header>
@@ -18,7 +29,7 @@
     </div>
   </header>
   <main class="wrap sheet">
-    <nav aria-label="Kapitel im Heft"><ul class="jump"><li><a href="#gleichungen">Reaktionsgleichungen ausgleichen</a></li><li><a href="#stoffmenge">Stoffmenge, Masse und molares Volumen</a></li><li><a href="#verhaeltnis">Konstante Massenverhältnisse</a></li><li><a href="#lerncheck">Lerncheck</a></li></ul></nav>
+    <nav aria-label="Kapitel im Heft"><ul class="jump"><li><a href="#gleichungen">Reaktionsgleichungen ausgleichen</a></li><li><a href="#gleichungen-ueben">20 Gleichungen üben</a></li><li><a href="#stoffmenge">Stoffmenge, Masse und molares Volumen</a></li><li><a href="#verhaeltnis">Konstante Massenverhältnisse</a></li><li><a href="#lerncheck">Lerncheck</a></li></ul></nav>
     <section class="unit" id="gleichungen" aria-labelledby="title-gleichungen">
       <h2 id="title-gleichungen">Reaktionsgleichungen ausgleichen</h2><p><strong>Zähle auf beiden Seiten die Atome jeder Sorte.</strong></p><p>Beim Ausgleichen bleiben die Stoffformeln fest. Faktoren vor den Formeln geben die Verhältnisse an: 2 H₂ + O₂ → 2 H₂O. Links und rechts stehen je vier H-Atome und zwei O-Atome. Im Dalton-Modell erklärt das die Massenerhaltung.</p>
       <div class="model" id="balance"><h3>Atome beim Ausgleichen zählen</h3><p class="equation"><input type="number" aria-label="Faktor vor Magnesium" min="1" max="20" required value="1" inputmode="numeric"> Mg + <input type="number" aria-label="Faktor vor Sauerstoff" min="1" max="20" required value="1" inputmode="numeric"> O₂ → <input type="number" aria-label="Faktor vor Magnesiumoxid" min="1" max="20" required value="1" inputmode="numeric"> MgO</p><output id="balance-result" aria-live="polite"></output></div>
@@ -55,7 +66,160 @@
         </details>
         <small><a href="https://phet.colorado.edu/de/simulations/reactants-products-and-leftovers">PhET Interactive Simulations, University of Colorado Boulder</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de">CC BY-NC 4.0</a></small>
       </section>
-      <div class="block"><label for="task-gleichungen"><strong>Aufgabe.</strong> Ergänze die kleinsten ganzzahligen Faktoren: __ Al + __ O₂ → __ Al₂O₃.</label><textarea id="task-gleichungen" rows="3" placeholder="Deine Antwort"></textarea><details><summary>Musterlösung ansehen</summary><p>4 Al + 3 O₂ → 2 Al₂O₃. Auf beiden Seiten stehen vier Al-Atome und sechs O-Atome.</p></details></div>
+      <section class="model practice" id="gleichungen-ueben" aria-labelledby="practice-title">
+        <h3 id="practice-title">20 Reaktionsgleichungen zum Üben</h3>
+        <p>Trage vor jede Formel den kleinsten passenden ganzzahligen Faktor ein, auch wenn er <strong>1</strong> ist. Prüfe jede Gleichung einzeln. Die Rückmeldung zeigt dir, bei welchen Elementen die Atomzahl noch unterschiedlich ist.</p>
+        <p><a href="#practice-level-1">Einfach</a> · <a href="#practice-level-7">Mittel</a> · <a href="#practice-level-14">Schwer</a></p>
+        <section class="practice-level" aria-labelledby="practice-level-1">
+          <h3 id="practice-level-1">Einfach</h3>
+          <form class="practice-task" data-left="2" data-atoms='[["Mg",[1,0,1]],["O",[0,2,1]]]'>
+            <h4>1. Magnesium reagiert mit Sauerstoff</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Mg auf der Eduktseite"> <span>Mg</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor MgO auf der Produktseite"> <span>MgO</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 Mg + O<sub>2</sub> → 2 MgO</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["H",[2,0,2]],["O",[0,2,1]]]'>
+            <h4>2. Wasser entsteht</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2 auf der Eduktseite"> <span>H<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Na",[1,0,1]],["Cl",[0,2,1]]]'>
+            <h4>3. Natriumchlorid entsteht</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Na auf der Eduktseite"> <span>Na</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Cl2 auf der Eduktseite"> <span>Cl<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor NaCl auf der Produktseite"> <span>NaCl</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 Na + Cl<sub>2</sub> → 2 NaCl</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Al",[1,0,2]],["O",[0,2,3]]]'>
+            <h4>4. Aluminium reagiert mit Sauerstoff</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Al auf der Eduktseite"> <span>Al</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Al2O3 auf der Produktseite"> <span>Al<sub>2</sub>O<sub>3</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>4 Al + 3 O<sub>2</sub> → 2 Al<sub>2</sub>O<sub>3</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["C",[1,0,1]],["O",[1,2,2]]]'>
+            <h4>5. Kohlenstoffmonoxid reagiert mit Sauerstoff</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO auf der Eduktseite"> <span>CO</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 CO + O<sub>2</sub> → 2 CO<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["S",[1,0,1]],["O",[2,2,3]]]'>
+            <h4>6. Schwefeltrioxid entsteht</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor SO2 auf der Eduktseite"> <span>SO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor SO3 auf der Produktseite"> <span>SO<sub>3</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 SO<sub>2</sub> + O<sub>2</sub> → 2 SO<sub>3</sub></p></details>
+          </form>
+        </section>
+        <section class="practice-level" aria-labelledby="practice-level-7">
+          <h3 id="practice-level-7">Mittel</h3>
+          <form class="practice-task" data-left="1" data-atoms='[["H",[2,2,0]],["O",[2,1,2]]]'>
+            <h4>7. Wasserstoffperoxid zerfällt</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O2 auf der Eduktseite"> <span>H<sub>2</sub>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Produktseite"> <span>O<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["C",[1,0,1,0]],["H",[4,0,0,2]],["O",[0,2,2,1]]]'>
+            <h4>8. Methan verbrennt vollständig</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CH4 auf der Eduktseite"> <span>CH<sub>4</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Al",[1,0,1,0]],["H",[0,1,0,2]],["Cl",[0,1,3,0]]]'>
+            <h4>9. Aluminium reagiert mit Salzsäure</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Al auf der Eduktseite"> <span>Al</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor HCl auf der Eduktseite"> <span>HCl</span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor AlCl3 auf der Produktseite"> <span>AlCl<sub>3</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2 auf der Produktseite"> <span>H<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 Al + 6 HCl → 2 AlCl<sub>3</sub> + 3 H<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Ca",[1,0,1,0]],["H",[0,2,2,2]],["O",[0,1,2,0]]]'>
+            <h4>10. Calcium reagiert mit Wasser</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Ca auf der Eduktseite"> <span>Ca</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Eduktseite"> <span>H<sub>2</sub>O</span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Ca(OH)2 auf der Produktseite"> <span>Ca(OH)<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2 auf der Produktseite"> <span>H<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>Ca + 2 H<sub>2</sub>O → Ca(OH)<sub>2</sub> + H<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Fe",[2,0,1,0]],["O",[3,1,0,2]],["C",[0,1,0,1]]]'>
+            <h4>11. Eisenoxid reagiert mit Kohlenstoffmonoxid</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Fe2O3 auf der Eduktseite"> <span>Fe<sub>2</sub>O<sub>3</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO auf der Eduktseite"> <span>CO</span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Fe auf der Produktseite"> <span>Fe</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>Fe<sub>2</sub>O<sub>3</sub> + 3 CO → 2 Fe + 3 CO<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Na",[2,0,1,0,0]],["C",[1,0,0,1,0]],["O",[3,0,0,2,1]],["H",[0,1,0,0,2]],["Cl",[0,1,1,0,0]]]'>
+            <h4>12. Natriumcarbonat reagiert mit Salzsäure</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Na2CO3 auf der Eduktseite"> <span>Na<sub>2</sub>CO<sub>3</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor HCl auf der Eduktseite"> <span>HCl</span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor NaCl auf der Produktseite"> <span>NaCl</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>Na<sub>2</sub>CO<sub>3</sub> + 2 HCl → 2 NaCl + CO<sub>2</sub> + H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["C",[3,0,1,0]],["H",[8,0,0,2]],["O",[0,2,2,1]]]'>
+            <h4>13. Propan verbrennt vollständig</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor C3H8 auf der Eduktseite"> <span>C<sub>3</sub>H<sub>8</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O</p></details>
+          </form>
+        </section>
+        <section class="practice-level" aria-labelledby="practice-level-14">
+          <h3 id="practice-level-14">Schwer</h3>
+          <form class="practice-task" data-left="2" data-atoms='[["C",[2,0,1,0]],["H",[6,0,0,2]],["O",[0,2,2,1]]]'>
+            <h4>14. Ethan verbrennt vollständig</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor C2H6 auf der Eduktseite"> <span>C<sub>2</sub>H<sub>6</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 C<sub>2</sub>H<sub>6</sub> + 7 O<sub>2</sub> → 4 CO<sub>2</sub> + 6 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["N",[1,0,1,0]],["H",[3,0,0,2]],["O",[0,2,1,1]]]'>
+            <h4>15. Ammoniak reagiert zu Stickstoffmonoxid und Wasser</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor NH3 auf der Eduktseite"> <span>NH<sub>3</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor NO auf der Produktseite"> <span>NO</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>4 NH<sub>3</sub> + 5 O<sub>2</sub> → 4 NO + 6 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Cu",[1,0,1,0,0]],["O",[1,0,0,0,1]],["N",[0,1,0,2,0]],["H",[0,3,0,0,2]]]'>
+            <h4>16. Kupfer(II)-oxid reagiert mit Ammoniak</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CuO auf der Eduktseite"> <span>CuO</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor NH3 auf der Eduktseite"> <span>NH<sub>3</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Cu auf der Produktseite"> <span>Cu</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor N2 auf der Produktseite"> <span>N<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>3 CuO + 2 NH<sub>3</sub> → 3 Cu + N<sub>2</sub> + 3 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Cu",[2,0,2,0]],["S",[1,0,0,1]],["O",[0,2,1,2]]]'>
+            <h4>17. Kupfer(I)-sulfid reagiert mit Sauerstoff</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Cu2S auf der Eduktseite"> <span>Cu<sub>2</sub>S</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Cu2O auf der Produktseite"> <span>Cu<sub>2</sub>O</span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor SO2 auf der Produktseite"> <span>SO<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 Cu<sub>2</sub>S + 3 O<sub>2</sub> → 2 Cu<sub>2</sub>O + 2 SO<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["C",[4,0,1,0]],["H",[10,0,0,2]],["O",[0,2,2,1]]]'>
+            <h4>18. Butan verbrennt vollständig</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor C4H10 auf der Eduktseite"> <span>C<sub>4</sub>H<sub>10</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor CO2 auf der Produktseite"> <span>CO<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>2 C<sub>4</sub>H<sub>10</sub> + 13 O<sub>2</sub> → 8 CO<sub>2</sub> + 10 H<sub>2</sub>O</p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Fe",[1,0,2,0]],["S",[2,0,0,1]],["O",[0,2,3,2]]]'>
+            <h4>19. Pyrit reagiert mit Sauerstoff</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor FeS2 auf der Eduktseite"> <span>FeS<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor O2 auf der Eduktseite"> <span>O<sub>2</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Fe2O3 auf der Produktseite"> <span>Fe<sub>2</sub>O<sub>3</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor SO2 auf der Produktseite"> <span>SO<sub>2</sub></span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>4 FeS<sub>2</sub> + 11 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub> + 8 SO<sub>2</sub></p></details>
+          </form>
+          <form class="practice-task" data-left="2" data-atoms='[["Ca",[1,0,3,0]],["O",[2,4,8,1]],["H",[2,3,0,2]],["P",[0,1,2,0]]]'>
+            <h4>20. Calciumhydroxid reagiert mit Phosphorsäure</h4>
+            <div class="practice-equation"><span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Ca(OH)2 auf der Eduktseite"> <span>Ca(OH)<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H3PO4 auf der Eduktseite"> <span>H<sub>3</sub>PO<sub>4</sub></span></span> <span aria-label="reagiert zu">→</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor Ca3(PO4)2 auf der Produktseite"> <span>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span></span> <span aria-hidden="true">+</span> <span class="practice-term"><input type="number" min="1" max="99" step="1" required inputmode="numeric" aria-label="Faktor vor H2O auf der Produktseite"> <span>H<sub>2</sub>O</span></span></div>
+            <button type="submit">Prüfen</button>
+            <output class="practice-feedback" aria-live="polite"></output>
+            <details><summary>Musterlösung ansehen</summary><p>3 Ca(OH)<sub>2</sub> + 2 H<sub>3</sub>PO<sub>4</sub> → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 6 H<sub>2</sub>O</p></details>
+          </form>
+        </section>
+      </section>
     </section>
     <section class="unit" id="stoffmenge" aria-labelledby="title-stoffmenge">
       <h2 id="title-stoffmenge">Stoffmenge, Masse und molares Volumen</h2><p><strong>Verbinde die Teilchenanzahl mit messbaren Größen.</strong></p><p>Ein Mol enthält exakt 6,02214076 · 10²³ festgelegte Teilchen. Die Avogadro-Konstante N<sub>A</sub> gibt die Teilchenanzahl pro Mol an. Für die Stoffmenge n gilt n = m ÷ M, wenn m die Masse und M die molare Masse ist. Für Gase gilt außerdem n = V ÷ V<sub>m</sub>. Das molare Volumen V<sub>m</sub> hängt von Temperatur und Druck ab. In dieser Aufgabe darfst du bei den angegebenen Bedingungen mit 24 L/mol rechnen.</p>
@@ -88,5 +252,41 @@
     <nav class="end" aria-label="Weiterlernen"><a href="Lernlandkarte_Klasse_8.html#mol">← Zur Lernlandkarte</a></nav>
   </main>
   <footer class="wrap sheet">Die Antworten in den Textfeldern werden auf dieser Seite nicht gespeichert.</footer>
+  <script>
+    (() => {
+      const exercise = document.querySelector("#gleichungen-ueben");
+      function gcd(a, b) {
+        return b ? gcd(b, a % b) : a;
+      }
+
+      exercise.addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.target;
+        const values = [...form.querySelectorAll("input")].map(input => input.valueAsNumber);
+        const split = Number(form.dataset.left);
+        const output = form.querySelector("output");
+        const differences = JSON.parse(form.dataset.atoms).flatMap(([element, counts]) => {
+          const left = counts.slice(0, split).reduce((sum, count, i) => sum + count * values[i], 0);
+          const right = counts.slice(split).reduce((sum, count, i) => sum + count * values[split + i], 0);
+          return left === right ? [] : [element + " (links " + left + ", rechts " + right + ")"];
+        });
+        if (differences.length) {
+          output.textContent = "Zähle noch einmal: " + differences.join(", ") + ".";
+        } else if (values.reduce(gcd) > 1) {
+          output.textContent = "Die Gleichung ist ausgeglichen. Kürze alle Faktoren noch durch " + values.reduce(gcd) + ".";
+        } else {
+          output.dataset.result = "correct";
+          output.textContent = "Richtig. Alle Atomsorten sind ausgeglichen, und die Faktoren sind vollständig gekürzt.";
+        }
+      });
+
+      exercise.addEventListener("input", event => {
+        const output = event.target.form?.querySelector("output");
+        if (!output) return;
+        output.textContent = "";
+        delete output.dataset.result;
+      });
+    })();
+  </script>
 </body>
 </html>
