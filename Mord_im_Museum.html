@@ -23,7 +23,7 @@ function save(){try{localStorage.setItem('museumKI18',JSON.stringify(data))}catc
 let person=0, engine, busy=false, loading=false;
 const view=get('view');
 function interview(){
- view.innerHTML='<p>Wählt eine Person. Fragt nach ihren Beobachtungen und haltet die Antworten auf eurem Ermittlungsbogen fest.</p><div class="cast">'+people.map(([name],i)=>'<button data-index="'+i+'"><span class="portrait" style="--x:'+i*25+'%"></span><strong>'+name.split(' · ')[0]+'</strong><em>'+name.split(' · ')[1]+'</em></button>').join('')+'</div><section><h2 id="current"></h2><small>Erstaussage · KI-Stimme</small><audio id="clip" style="width:100%" preload="metadata" controls></audio><div id="log" aria-live="polite"></div><p id="state" role="status"></p><button id="ai">KI starten · ca. 1 GB beim ersten Laden</button><form><input id="proof" maxlength="2" placeholder="Karte" aria-label="Karte, optional"><input id="question" maxlength="350" autocomplete="off" placeholder="Eure Frage …" aria-label="Frage"><button class="go" id="send">Fragen</button></form><p class="quiet">Die KI antwortet auf diesem Gerät. Vergleicht ihre Aussagen mit den Belegen. Ihr könnt eine Kartennummer wie B2 ergänzen.</p></section><button onclick="if(confirm(&quot;Alle fünf Gespräche auf diesem Gerät löschen?&quot;)){data.logs=transcripts.map(t=>[t]);save();interview()}" id="reset">Neue Gruppe · Gespräche löschen</button>';
+ view.innerHTML='<p>Wählt eine Person. Fragt nach ihren Beobachtungen und haltet die Antworten auf eurem Ermittlungsbogen fest.</p><div class="cast">'+people.map(([name],i)=>'<button data-index="'+i+'"><span class="portrait" style="--x:'+i*25+'%"></span><strong>'+name.split(' · ')[0]+'</strong><em>'+name.split(' · ')[1]+'</em></button>').join('')+'</div><section><h2 id="current"></h2><small>Zum Schutz der Verdächtigen wurden ihre Stimmen mit KI nachgestellt</small><audio id="clip" style="width:100%" preload="metadata" controls></audio><div id="log" aria-live="polite"></div><p id="state" role="status"></p><div id="setup"><label style="display:block;margin-bottom:8px"><input type="checkbox" id="cpu" checked> Prozessormodus · ohne WebGPU</label><button id="ai">KI starten</button><p class="quiet">Erster Download ca. 810 MB im Prozessormodus, ca. 1 GB mit WebGPU. Lasst die Seite geöffnet.</p></div><form><input id="proof" maxlength="2" placeholder="Karte" aria-label="Karte, optional"><input id="question" maxlength="350" autocomplete="off" placeholder="Eure Frage …" aria-label="Frage"><button class="go" id="send">Fragen</button></form><p class="quiet">Die KI antwortet auf diesem Gerät. Vergleicht ihre Aussagen mit den Belegen. Ihr könnt eine Kartennummer wie B2 ergänzen.</p></section><button onclick="if(confirm(&quot;Alle fünf Gespräche auf diesem Gerät löschen?&quot;)){data.logs=transcripts.map(t=>[t]);save();interview()}" id="reset">Neue Gruppe · Gespräche löschen</button>';
  view.querySelectorAll('.cast button').forEach(b=>b.onclick=()=>{if(busy)return;window.speechSynthesis?.cancel();person=Number(b.dataset.index);get('question').value='';get('proof').value='';render()});
  get('ai').onclick=loadAI;view.querySelector('form').onsubmit=ask;render()
 }
@@ -40,19 +40,60 @@ function render(){
  get('log').replaceChildren();
  data.logs[person].forEach((t,i)=>{let div=document.createElement('div');div.className='msg'+(i%2?' me':'');div.textContent=(i===0?transcripts[person]:t)+' ';
  if(i>0&&!(i%2)&&window.speechSynthesis){let b=document.createElement('button');b.textContent='Anhören';b.onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u)};div.append(b)}get('log').append(div)});
- get('log').scrollTop=get('log').scrollHeight;get('reset').disabled=busy;get('send').disabled=busy||!engine;get('ai').disabled=loading;get('ai').hidden=!!engine;
- get('state').textContent=busy?'Antwort wird erstellt …':engine?'KI bereit':loading?'Das Sprachmodell wird geladen …':'Startet die KI, um frei nachzufragen. Die Erstaussagen könnt ihr jederzeit abspielen.';
+ get('log').scrollTop=get('log').scrollHeight;get('reset').disabled=busy||loading;get('send').disabled=busy||!engine;get('ai').disabled=loading;get('setup').hidden=!!engine;get('cpu').disabled=loading;
+ get('state').textContent=busy?'Antwort wird erstellt …':engine?'KI bereit · '+mode:loading?progressText:'Startet die KI, um frei nachzufragen. Die Erstaussagen könnt ihr jederzeit abspielen.';
+}
+let progressText='';
+async function startProcessor(){
+ const root='https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.2/esm/';
+ const {Wllama}=await import(root+'index.min.js');
+ const llm=new Wllama({'single-thread/wllama.wasm':root+'single-thread/wllama.wasm'});
+ const url='https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf';
+ let cache,blob;
+ try{cache=await caches.open('museum-gguf-1');blob=await (await cache.match(url))?.blob()}catch{}
+ if(blob?.size!==806058240){
+  const res=await fetch(url);
+  if(!res.ok)throw Error('Modell nicht erreichbar');
+  const reader=res.body.getReader();
+  let bytes=0;
+  const stream=new ReadableStream({async pull(controller){
+   const {done,value}=await reader.read();
+   if(done){controller.close();return}
+   bytes+=value.length;
+   controller.enqueue(value);
+   get('state').textContent='KI wird geladen · '+Math.round(bytes/1048576)+' MB';
+  }});
+  blob=await new Response(stream).blob();
+  if(blob.size!==806058240)throw Error("Download unvollständig");try{await cache?.put(url,new Response(blob))}catch{}
+ }
+ get('state').textContent='KI wird gestartet …';
+ await llm.loadModel([blob],{n_ctx:1024,n_threads:1,n_batch:128});
+ return {cpu:true,llm};
 }
 async function loadAI(){
- loading=true;render();
+ if(loading||busy)return;
+ loading=true;progressText='KI wird vorbereitet …';render();
  try{
- const adapter=await navigator.gpu?.requestAdapter();
- if(!adapter)throw Error('WebGPU fehlt auf diesem Gerät. Öffnet den Verhörraum auf einem Gerät mit WebGPU.');
- const lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/lib/index.js');
- const precision=adapter.features.has('shader-f16')?'16':'32';
- engine=await lib.CreateMLCEngine('Qwen2.5-1.5B-Instruct-q4f'+precision+'_1-MLC',{initProgressCallback:p=>{get('state').textContent='KI wird geladen · '+Math.round(p.progress*100)+' %'}},{context_window_size:2048});
- loading=false;render();
- }catch(err){loading=false;render();get('state').textContent=err.message.includes('WebGPU fehlt')?err.message:'KI konnte nicht starten. Prüft Verbindung und freien Speicher. Versucht es erneut.';}
+  let adapter;
+  try{adapter=await navigator.gpu?.requestAdapter()}catch{}
+  if(adapter&&!get('cpu').checked){
+   try{
+    const lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/lib/index.js');
+    const precision=adapter.features.has('shader-f16')?'16':'32';
+    engine=await lib.CreateMLCEngine('Qwen2.5-1.5B-Instruct-q4f'+precision+'_1-MLC',{initProgressCallback:p=>{get('state').textContent='KI wird geladen · '+Math.round(p.progress*100)+' %'}},{context_window_size:2048});
+    mode='WebGPU';
+   }catch(error){console.warn(error);engine=null}
+  }
+  if(!engine){
+   progressText='KI im Prozessormodus wird geladen …';render();
+   engine=await startProcessor();
+   mode='Prozessor';
+  }
+  loading=false;render();
+ }catch(err){
+  console.warn(err);loading=false;engine=null;render();
+  get('state').textContent='KI-Download fehlgeschlagen. Prüft Internet, freien Speicher und den Zugriff auf huggingface.co sowie cdn.jsdelivr.net. Dann erneut starten.';
+ }
 }
 async function ask(e){
  e.preventDefault();if(busy||!engine)return;
@@ -65,8 +106,14 @@ async function ask(e){
  log.push(text);get('question').value='';get('proof').value='';busy=true;render();
  let answer;
  try{
- const messages=[{role:'system',content:'Fiktive Befragung, Klasse 8. Nur diese Figur, auf Deutsch, Ich-Form, höchstens zwei kurze Sätze. Nur gefragte Details aus dem Rollenwissen, sonst „Das weiß ich nicht.“ Keine erfundenen Fakten oder Täterzuordnung. '+people[i][2]+' Deine bisherige Aussage: '+transcripts[i]},...log.slice(1).map((content,k)=>({role:k%2?'assistant':'user',content})).slice(-7)];
- answer=(await engine.chat.completions.create({messages,temperature:0.15,max_tokens:110})).choices[0].message.content.trim()
+ const history=log.slice(1).map((content,k)=>({role:k%2?'assistant':'user',content})).slice(-3);
+ const role='Du spielst eine Person im Museum. '+people[i][2]+' Antworte auf Deutsch in der Ich-Form in einem einzigen kurzen Satz, nur zur Frage. Keine Fakten erfinden.';
+ if(engine.cpu){
+ const prompt='<start_of_turn>user\n'+role+'\n'+history.map(x=>(x.role==='user'?'Frage: ':'Bisherige Antwort: ')+x.content.replace(/[<>]/g,'')).join('\n')+'<end_of_turn>\n<start_of_turn>model\n';
+ answer=(await engine.llm.createCompletion(prompt,{nPredict:65,sampling:{temp:0.1,top_k:5},stopTokens:[106,1]})).split('<end_of_turn>')[0].trim();
+ }else{
+ const messages=[{role:'system',content:role},...history];
+ answer=(await engine.chat.completions.create({messages,temperature:0.15,max_tokens:110})).choices[0].message.content.trim()}
  if(!answer)throw Error();
  }catch(err){
  log.pop();busy=false;engine=null;render();get('question').value=q;get('proof').value=proof;get('state').textContent='Antwort fehlgeschlagen. Startet die KI erneut. Eure Frage bleibt erhalten.';return
