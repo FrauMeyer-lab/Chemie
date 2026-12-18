@@ -24,8 +24,21 @@ li{min-width:0}.chapter{display:flex;flex-direction:column;height:100%;gap:.6rem
 <body><main class="shell">
 <a class="back" href="./?ohne-xp=1#klasse-8">← Zurück zu Chemie · Klasse 8</a>
 <header class="hero"><div><p class="kicker">Chemie · Klasse 8</p><h1>Alles eine Frage der Mischung</h1><p>Erkenne Stoffgemische, erkläre sie mit Teilchenmodellen und nutze Stoffeigenschaften, um Gemische zu trennen.</p></div><img src="assets/stoffgemische-titel.jpg" alt="Stoffgemische und Trennmaterialien auf einem Tisch im Chemieraum"></header>
-<section aria-labelledby="booklist"><h2 id="booklist">Wähle ein Lernheft</h2><ol>
-<li><a class="chapter" href="Stoffgemische_Klasse_8.html"><span class="num" aria-hidden="true">1</span><strong class="name">Stoffgemische</strong><span class="desc">Homogene und heterogene Gemische unterscheiden; Alltagsbeispiele zuordnen und passende Stoffeigenschaften erkennen.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
-<li><a class="chapter" href="Stoffgemische_Modelle_Klasse_8.html"><span class="num" aria-hidden="true">2</span><strong class="name">Stoffgemische im Modell</strong><span class="desc">Gemische und Lösungen auf Teilchenebene untersuchen, auch mit drehbaren 3D-Modellen.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
-<li><a class="chapter" href="Stofftrennung_Klasse_8.html"><span class="num" aria-hidden="true">3</span><strong class="name">Das Trennlabor</strong><span class="desc">Gemische zerlegen und Filtration, Eindampfen, Destillation und Chromatografie erkunden.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
-</ol></section></main></body></html>
+<section aria-labelledby="booklist"><h2 id="booklist">Wähle ein Lernheft</h2><p><strong>Bis zu 730 Shop-XP in drei Heften</strong> · Melde dich vor dem Lösen mit deinem XP-Code an. In jedem Heft siehst du, wie viele Punkte auf deinem Konto angekommen sind.</p><ol>
+<li><a class="chapter" href="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/stoffgemische"><span class="num" aria-hidden="true">1</span><b style="color:var(--blue)">Bis zu 310 Shop-XP</b><strong class="name">Stoffgemische</strong><span class="desc">Homogene und heterogene Gemische unterscheiden; Alltagsbeispiele zuordnen und passende Stoffeigenschaften erkennen.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
+<li><a class="chapter" href="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/stoffgemische-modelle"><span class="num" aria-hidden="true">2</span><b style="color:var(--blue)">Bis zu 60 Shop-XP</b><strong class="name">Stoffgemische im Modell</strong><span class="desc">Gemische und Lösungen auf Teilchenebene untersuchen, auch mit drehbaren 3D-Modellen.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
+<li><a class="chapter" href="https://frau-meyer-kraefte-xp.kraefte-xp.workers.dev/stofftrennung"><span class="num" aria-hidden="true">3</span><b style="color:var(--blue)">Bis zu 360 Shop-XP</b><strong class="name">Das Trennlabor</strong><span class="desc">Gemische zerlegen und Filtration, Eindampfen, Destillation und Chromatografie erkunden.</span><span class="open" aria-hidden="true">Lernheft öffnen ↗</span></a></li>
+</ol></section><details id="altstand" style="padding:1rem;background:var(--panel);border-radius:1rem;margin-top:1rem"><summary style="cursor:pointer;font-weight:700">Frühere Lösungen auf diesem Gerät prüfen</summary><p>Diese Übersicht liest nur den aktuellen Browser aus. Auf gemeinsam genutzten Geräten können Lösungen von mehreren Personen stammen. Zeige den Stand deiner Lehrkraft. Es werden keine Punkte automatisch nachgebucht.</p><div id="nachweis"></div><p>Für „Stoffgemische im Modell“, mehrstufige Trennungen, Destillation und den Abschlusscheck enthält der alte Browserstand keine verlässlichen Ergebnisse.</p></details><script>
+document.getElementById('altstand').addEventListener('toggle',function(){
+ if(!this.open)return;
+ const target=document.getElementById('nachweis');target.replaceChildren();
+ const labels={starter:'Einstieg',oilquiz:'Öl und Wasser',order:'Reihenfolge',finalquiz:'Filtrat',lab:'Labor 1','lab-level2':'Labor 2','lab-level3':'Labor 3'};
+ ['Milch','Müsli','Salzwasser','Öl und Wasser','Sand in Wasser','Nebel','Rauch','Schaum','Granit','Tee','Messing','Luft'].forEach((n,i)=>labels['example'+i]=n);
+ const lab={kies:'Kies',schlamm:'Schlamm',salz:'Salz',stift:'Filzstift',alkohol:'Alkohol',trinkwasser:'Trinkwasser'};
+ try{
+ const a=new Set(JSON.parse(localStorage.getItem('stoffgemische-v1')||'{}').earned||[]),b=JSON.parse(localStorage.getItem('trennlabor-score')||'{}');
+ for(const [title,dict,found] of [['Stoffgemische',labels,k=>a.has(k)],['Trennlabor',lab,k=>b[k]===true]]){
+ const row=document.createElement('p'),keys=Object.keys(dict).filter(found);
+ row.textContent=title+' · '+keys.length+' von '+Object.keys(dict).length+' früheren Aufgaben gespeichert. '+keys.map(k=>dict[k]).join(', ');target.append(row)}
+ }catch{target.textContent='Der frühere Stand lässt sich in diesem Browser nicht auslesen.'}
+});</script></main></body></html>
